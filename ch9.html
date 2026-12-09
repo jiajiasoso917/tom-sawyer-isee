@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 9 · Mark Twain · 470 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 9 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 9</h2>
+      <p>At half-past nine, that night, Tom and Sid were sent to bed, as usual. They said their prayers, and Sid was soon asleep. Tom lay awake and waited, in restless impatience. When it seemed to him that it must be nearly daylight, he heard the clock strike ten! This was despair. He would have tossed and fidgeted, as his nerves demanded, but he was afraid he might wake Sid. So he lay still, and stared up into the dark. Everything was dismally still. By and by, out of the stillness, little, scarcely perceptible noises began to emphasize themselves. The ticking of the clock began to bring itself into notice. Old beams began to crack mysteriously. The stairs creaked faintly. Evidently spirits were abroad. A measured, muffled snore issued from Aunt Polly's chamber. And now the tiresome chirping of a cricket began, away off somewhere. Next the ghastly ticking of a death-watch in the wall at the bed's head made Tom shudder—it meant that somebody's days were numbered. Then the howl of a far-off dog rose on the night air, and was answered by a fainter howl from a remoter distance. Tom was in an agony. At last he was satisfied that time had ceased and eternity begun; he began to doze, in spite of himself; the clock chimed eleven, but he did not hear it. And then there came, mingling with his half-formed dreams, a most melancholy caterwauling. The raising of a neighboring window disturbed him. A cry of "Scat! you devil!" and the crash of an empty bottle against the back of his aunt's woodshed brought him wide awake, and a single minute later he was dressed and out of the window and creeping along the roof of the "ell" on all fours. He "meow'd" with caution once or twice, as he went; then jumped to the roof of the woodshed and thence to the ground. Huckleberry Finn was there, with his dead cat. The boys moved off and disappeared in the gloom. At the end of half an hour they were wading through the tall grass of the graveyard.</p>
+      <p>It was a graveyard of the old-fashioned Western kind. It was on a hill, about a mile and a half from the village. It had a crazy board fence around it, which leaned inward in places, and outward the rest of the way, but stood upright nowhere. Grass and weeds grew rank over the whole cemetery. All the old graves were sunken in, there was not a tombstone on the place; round-topped, worm-eaten boards staggered over the graves, leaning for support and finding none. "Sacred to the memory of" So-and-So had been painted on them once, but it could no longer have been read, on the most of them, now, even if there had been light.</p>
+      <p class="src">Source: Chapter 9, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 470 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  {
+    "n": 1,
+    "skill": 0,
+    "stem": "Which statement best summarizes the central narrative of the extract as a whole?",
+    "options": [
+      "Tom endures an agonizingly slow, superstitious vigil in bed before slipping out at night to join Huckleberry Finn on a walk to a neglected hilltop graveyard.",
+      "Tom and Sid lie awake together listening to eerie sounds in the house until an angry neighbor's shout drives them out through the woodshed window.",
+      "Tom sleeps past eleven o'clock while dreaming of ghosts and misses his chance to accompany Huckleberry Finn to the cemetery.",
+      "Tom and Huckleberry Finn brave a violent midnight storm to repair the leaning wooden fence surrounding an old Western cemetery."
+    ],
+    "answer": 0,
+    "explanation": "The extract follows Tom from his anxious wait in bed through ominous nocturnal sounds, his rooftop escape once Huck's cat-call wakes him, and their arrival at the dilapidated graveyard. The distractors misrepresent Sid's role, Tom's punctuality, and the boys' purpose."
+  },
+  {
+    "n": 2,
+    "skill": 0,
+    "stem": "What is the primary idea conveyed in the second paragraph?",
+    "options": [
+      "Townspeople intentionally dismantled the cemetery's fence and markers in order to reclaim the hillside pasture.",
+      "The graveyard is a remote, overgrown, and decaying burial ground whose wooden markers have weathered beyond legibility.",
+      "The cemetery's elevated hilltop position allows Tom and Huckleberry Finn to watch for anyone approaching from the village.",
+      "The absence of stone monuments makes it impossible for visitors to tell where any of the older graves are located."
+    ],
+    "answer": 1,
+    "explanation": "Paragraph 2 focuses entirely on the physical neglect and ruin of the hillside graveyard, from its crooked board fence and rank vegetation to its sunken graves and faded markers. The other choices introduce unsupported motives or events not found in the paragraph."
+  },
+  {
+    "n": 3,
+    "skill": 1,
+    "stem": "According to the first paragraph, why does Tom remain motionless in bed despite his restlessness before ten o'clock?",
+    "options": [
+      "He is afraid that tossing and fidgeting will awaken Sid beside him.",
+      "He wants Aunt Polly to assume he is asleep so she will not check his bedroom.",
+      "He believes that moving in the dark will draw the attention of spirits roaming the house.",
+      "He is straining to hear the sound of Huckleberry Finn climbing onto the woodshed roof."
+    ],
+    "answer": 0,
+    "explanation": "The text explicitly states that Tom \"would have tossed and fidgeted, as his nerves demanded, but he was afraid he might wake Sid.\" The remaining choices substitute plausible-sounding motives that are not supported by the passage."
+  },
+  {
+    "n": 4,
+    "skill": 1,
+    "stem": "Which detail accurately describes how Tom leaves the house to meet Huckleberry Finn?",
+    "options": [
+      "He slips through the back door of the woodshed immediately after hearing the clock chime eleven.",
+      "He drops straight from his bedroom window into the tall grass while letting out a loud caterwaul.",
+      "He exits through the window, creeps on all fours along the \"ell\" roof while meowing cautiously, and jumps to the woodshed roof before reaching the ground.",
+      "He waits for Huckleberry Finn to climb up the woodshed roof and help him lower himself to the ground."
+    ],
+    "answer": 2,
+    "explanation": "After the bottle crashes, Tom dresses, climbs out the window, creeps along the \"ell\" roof on all fours while cautiously meowing once or twice, and jumps onto the woodshed roof and then to the ground. Each distractor alters a concrete detail of that exit."
+  },
+  {
+    "n": 5,
+    "skill": 2,
+    "stem": "When Tom thinks it \"must be nearly daylight\" only to hear the clock strike ten, what can the reader best infer about his state of mind?",
+    "options": [
+      "He has slept through most of the night and worries that he has missed his meeting with Huckleberry Finn.",
+      "His intense impatience and nervous dread make a mere half-hour of waiting feel interminable.",
+      "The household clock is malfunctioning and striking the wrong hour in the middle of the night.",
+      "Sid deliberately set the clock back in order to keep Tom indoors until morning."
+    ],
+    "answer": 1,
+    "explanation": "Because the boys were sent to bed at half-past nine, only thirty minutes have elapsed when the clock strikes ten, demonstrating how Tom's restless anxiety stretches his perception of time. The other options contradict the text's account of the clock and Tom's wakefulness."
+  },
+  {
+    "n": 6,
+    "skill": 2,
+    "stem": "What does the neighbor's cry of \"Scat! you devil!\" followed by the crash of an empty bottle imply?",
+    "options": [
+      "The neighbor recognizes Huckleberry Finn hiding near the woodshed and tries to drive him off Aunt Polly's property.",
+      "Aunt Polly suspects Tom is about to sneak out and throws a bottle to frighten him back into bed.",
+      "The neighbor mistakes Huckleberry Finn's imitation of a cat for a real stray animal making noise outside.",
+      "Huckleberry Finn hurls an empty bottle against the woodshed wall as a prearranged signal to wake Tom."
+    ],
+    "answer": 2,
+    "explanation": "Huck's \"melancholy caterwauling\" mimics a yowling cat so convincingly that a disturbed neighbor shouts \"Scat!\" and throws a bottle at what he assumes is an intruding animal. The passage attributes both the window and the cry to a neighbor, not Aunt Polly or Huck."
+  },
+  {
+    "n": 7,
+    "skill": 3,
+    "stem": "In the first paragraph (\"Evidently spirits were abroad\"), the word \"abroad\" most nearly means",
+    "options": [
+      "traveling in distant foreign countries.",
+      "stirring about and at large.",
+      "confined inside wooden walls.",
+      "widely known among the villagers."
+    ],
+    "answer": 1,
+    "explanation": "Responding to mysterious cracks and faint creaks in the house, Tom concludes that ghosts are actively roaming or moving about (\"at large\") during the night. While \"abroad\" commonly refers to foreign travel or public circulation, neither fits the context of spirits in a quiet house."
+  },
+  {
+    "n": 8,
+    "skill": 3,
+    "stem": "In the second paragraph (\"Grass and weeds grew rank over the whole cemetery\"), the word \"rank\" most nearly means",
+    "options": [
+      "foul-smelling and decaying.",
+      "arranged in orderly rows.",
+      "wildly lush and overgrown.",
+      "withered from neglect and drought."
+    ],
+    "answer": 2,
+    "explanation": "Paired with \"tall grass,\" \"sunken\" graves, and a broken fence, \"rank\" describes vegetation growing coarsely and unchecked in an untended cemetery. Although \"rank\" can mean foul-smelling or a row in other contexts, here it modifies plant growth."
+  },
+  {
+    "n": 9,
+    "skill": 4,
+    "stem": "How does Mark Twain shape the tone of the first paragraph during Tom's wait before eleven o'clock?",
+    "options": [
+      "He employs brisk, matter-of-fact dialogue between Tom and Sid to create light domestic comedy.",
+      "He pairs escalating, eerie nocturnal sounds with gentle irony toward Tom's melodramatic superstition.",
+      "He maintains a cold, clinical detachment that avoids describing Tom's inner feelings.",
+      "He relies solely on violent physical action to keep the pace urgent from the opening sentence."
+    ],
+    "answer": 1,
+    "explanation": "Twain builds suspense through tiny, unsettling noises—creaking stairs, a \"ghastly\" death-watch, and distant howls—while lightly poking fun at Tom's boyish hyperbole (\"time had ceased and eternity begun\") and Aunt Polly's measured snore. The other choices misrepresent the paragraph's mood or events."
+  },
+  {
+    "n": 10,
+    "skill": 4,
+    "stem": "What is the author's primary purpose in devoting the second paragraph to a detailed description of the graveyard?",
+    "options": [
+      "To document nineteenth-century Western stone-carving techniques and burial laws.",
+      "To establish a desolate, eerie atmosphere of abandonment that heightens the tension of the boys' midnight arrival.",
+      "To criticize village officials for neglecting to allocate tax money for public grounds.",
+      "To supply directional landmarks so the reader can map the exact path from Aunt Polly's woodshed."
+    ],
+    "answer": 1,
+    "explanation": "By dwelling on the crooked fence, wild weeds, sunken graves, and worm-eaten boards, Twain immerses the reader in an unsettling, forsaken setting that intensifies the suspense after the boys' arrival. None of the distractors reflect the descriptive purpose of the paragraph."
+  },
+  {
+    "n": 11,
+    "skill": 5,
+    "stem": "Within the structure of the first paragraph, what function do the \"most melancholy caterwauling\" and the crashing bottle perform?",
+    "options": [
+      "They mark the turning point from Tom's passive, anxious waiting to rapid physical movement and escape.",
+      "They provide comic relief that persuades Tom to abandon his excursion and return to sleep.",
+      "They foreshadow Aunt Polly discovering Tom's empty bed before he can reach the woodshed.",
+      "They reveal that Huckleberry Finn is too frightened to approach the graveyard without daylight."
+    ],
+    "answer": 0,
+    "explanation": "Up to that moment, Tom lies immobilized by dread and drowsiness; Huck's signal and the startling crash of the bottle jolt him \"wide awake\" and immediately launch the action sequence over the roof and out to the cemetery. The other options misread Tom's response or Huck's intent."
+  },
+  {
+    "n": 12,
+    "skill": 5,
+    "stem": "How does the final sentence of the extract (\"'Sacred to the memory of' So-and-So had been painted on them once...\") function in relation to the rest of the second paragraph?",
+    "options": [
+      "It shifts the narrative perspective from the omniscient narrator to Huckleberry Finn's point of view.",
+      "It resolves the suspense by revealing the specific person whose grave the boys have come to visit.",
+      "It serves as the culminating image of decay, extending the ruin of the fence and boards to the erased identities of the dead.",
+      "It explains why the boys regret leaving the village without bringing a lantern to read the markers."
+    ],
+    "answer": 2,
+    "explanation": "After moving from the crooked fence to the overgrown grass and sagging boards, the closing sentence deepens the picture of desolation by showing that even the painted names of the dead have vanished. It neither alters the point of view nor identifies a specific grave."
+  }
+];
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>

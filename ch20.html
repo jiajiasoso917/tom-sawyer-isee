@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 20 · Mark Twain · 484 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 20 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 20</h2>
+      <p>There was something about Aunt Polly’s manner, when she kissed Tom, that swept away his low spirits and made him light-hearted and happy again. He started to school and had the luck to encounter Becky Thatcher at the head of Meadow Lane. His mood always determined his manner. Without a moment’s hesitation he ran to her and said: “I acted mighty mean today, Becky, and I’m so sorry. I won’t ever, ever do that way again, as long as I live—please make up, won’t you?”</p>
+      <p>The girl stopped and looked him scornfully in the face: “I’ll thank you to keep yourself to yourself, Mr. Thomas Sawyer. I’ll never speak to you again.” She tossed her head and passed on. Tom was so stunned that he had not even presence of mind enough to say “Who’s afraid!” until the proper time for it had gone by. So he said nothing. But he was in a fine rage, nevertheless. He moped into the schoolyard wishing she were a boy, and imagining how he would trounce her if she were. He presently encountered her and delivered a stinging remark as he passed. She hurled one in return, and the angry breach was complete. It seemed to Becky, in her hot resentment, that she could hardly wait for school to “take in,” she was so impatient to see Tom flogged for the spelling-book that he had spoiled. If she had any lingering notion of exposing Alfred Temple, Tom’s offensive fling had driven it entirely away.</p>
+      <p>Poor girl, she did not know how fast she was nearing trouble herself. The master, Mr. Dobbins, had reached middle age with an unsatisfied ambition. The darling of his desires was, to be a doctor, but poverty had decreed that he should be nothing higher than a village schoolmaster. Every day he took a mysterious book out of his desk and absorbed himself in it at times when no classes were reciting. He kept that book under lock and key. There was not an urchin in school but was perishing to have a glimpse of it, but the chance never came. Every boy and girl had a theory about the nature of that book; but no two theories were alike, and there was no way of getting at the facts in the case. Now, as Becky was passing by the desk, which stood near the door, she noticed that the key was in the lock! It was a precious moment. She glanced around; found herself alone, and the next instant she had the book in her hands. The titlepage—Professor Somebody’s Anatomy—carried no information to her mind; so she began to turn the leaves. She came at once upon a handsomely engraved and colored frontispiece—a human figure, stark naked. At that moment a shadow fell on the page and Tom Sawyer stepped in at the door and caught a glimpse of the picture.</p>
+      <p class="src">Source: Chapter 20, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 484 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  {
+    "n": 1,
+    "skill": 0,
+    "stem": "Which statement best states the main idea of the passage as a whole?",
+    "options": [
+      "Tom apologizes to Becky, she forgives him, and they happily return to school together.",
+      "Mr. Dobbins is a successful doctor who proudly shows his anatomy book to his pupils.",
+      "Tom and Becky quarrel again after a failed apology, and Becky, eager to see Tom punished, unwittingly puts herself in danger by opening Mr. Dobbins's locked book just as Tom arrives.",
+      "Aunt Polly punishes Tom for spoiling his spelling-book and sends him to school in a low mood."
+    ],
+    "answer": 2,
+    "explanation": "The passage centers on the renewed quarrel between Tom and Becky and on Becky's secret look at the forbidden book, which leaves her exposed when Tom catches her."
+  },
+  {
+    "n": 2,
+    "skill": 0,
+    "stem": "Which statement best captures what the passage is mainly about?",
+    "options": [
+      "A failed reconciliation leads to a new quarrel, while curiosity about a forbidden book creates fresh trouble for Becky.",
+      "A schoolmaster's ambition to become a doctor inspires his pupils to study anatomy.",
+      "Tom's spelling-book is spoiled by Alfred Temple, and Becky reports him to Mr. Dobbins.",
+      "Aunt Polly's kiss makes Tom decide to leave school and run away again."
+    ],
+    "answer": 0,
+    "explanation": "Tom's apology fails, the quarrel deepens, and Becky's curiosity about Mr. Dobbins's book becomes the passage's new source of trouble."
+  },
+  {
+    "n": 3,
+    "skill": 1,
+    "stem": "According to the passage, why could Becky hardly wait for school to “take in”?",
+    "options": [
+      "She wanted to show Mr. Dobbins the anatomy book she had found.",
+      "She was impatient to see Tom flogged for the spelling-book that he had spoiled.",
+      "She wanted to apologize to Tom before the school day began.",
+      "She was eager to tell the other pupils about Alfred Temple."
+    ],
+    "answer": 1,
+    "explanation": "The passage states directly that Becky, in her resentment, could hardly wait for school to “take in” because she was so impatient to see Tom flogged for the spelling-book he had spoiled."
+  },
+  {
+    "n": 4,
+    "skill": 1,
+    "stem": "According to the passage, what did Becky find when she opened Mr. Dobbins's book?",
+    "options": [
+      "A list of the pupils who were to be punished that day.",
+      "A letter from Mr. Dobbins asking to become a doctor.",
+      "A map showing where Mr. Dobbins had hidden his money.",
+      "The titlepage, Professor Somebody's Anatomy, and then a handsomely engraved and colored frontispiece of a human figure, stark naked."
+    ],
+    "answer": 3,
+    "explanation": "Becky first reads the titlepage, Professor Somebody's Anatomy, and then turns the leaves to a colored frontispiece showing a naked human figure."
+  },
+  {
+    "n": 5,
+    "skill": 2,
+    "stem": "What can most reasonably be inferred from Tom's apology to Becky at the head of Meadow Lane?",
+    "options": [
+      "His light-hearted mood after Aunt Polly's kiss makes him sincerely sorry and eager to make up with Becky.",
+      "He apologizes only because he wants Becky to help him spoil Alfred Temple's spelling-book.",
+      "He has already decided to tell Mr. Dobbins about Becky opening his book.",
+      "He is pretending to be sorry so that Becky will lend him her spelling-book."
+    ],
+    "answer": 0,
+    "explanation": "The passage says Aunt Polly's kiss swept away his low spirits and made him light-hearted and happy, and his mood determined his manner, so he runs to Becky at once with a heartfelt apology."
+  },
+  {
+    "n": 6,
+    "skill": 2,
+    "stem": "What can most reasonably be inferred about Mr. Dobbins from the passage?",
+    "options": [
+      "He is a wealthy doctor who keeps his anatomy book open for all his pupils to read.",
+      "He is indifferent to his pupils and never notices what they do at his desk.",
+      "He is frustrated by his unfulfilled ambition to be a doctor, and he guards the anatomy book that represents that lost dream.",
+      "He has already decided to forgive Becky for opening his book."
+    ],
+    "answer": 2,
+    "explanation": "Mr. Dobbins reached middle age with an unsatisfied ambition to be a doctor, poverty made him only a village schoolmaster, and he kept his mysterious book under lock and key."
+  },
+  {
+    "n": 7,
+    "skill": 3,
+    "stem": "As used in the passage, the word “scornfully” in “The girl stopped and looked him scornfully in the face” most nearly means:",
+    "options": [
+      "Kindly and warmly.",
+      "With contempt and disdain.",
+      "With fear and confusion.",
+      "With sleepy indifference."
+    ],
+    "answer": 1,
+    "explanation": "Becky's scornful look matches her cold reply, “I'll never speak to you again,” showing contempt rather than kindness, fear, or indifference."
+  },
+  {
+    "n": 8,
+    "skill": 3,
+    "stem": "As used in the passage, the word “perishing” in “There was not an urchin in school but was perishing to have a glimpse of it” most nearly means:",
+    "options": [
+      "Dying from illness.",
+      "Freezing in cold weather.",
+      "Fading slowly away.",
+      "Longing eagerly and desperately."
+    ],
+    "answer": 3,
+    "explanation": "In context, every pupil was perishing to glimpse the locked book, meaning they longed eagerly for a look at it, not that they were literally dying or freezing."
+  },
+  {
+    "n": 9,
+    "skill": 4,
+    "stem": "What is Twain's main purpose in describing Mr. Dobbins's mysterious book in such detail?",
+    "options": [
+      "To build suspense and comic irony by showing how a forbidden, closely guarded book tempts every pupil, especially Becky.",
+      "To give a scientific lesson on human anatomy for school pupils.",
+      "To prove that Mr. Dobbins was a better doctor than a schoolmaster.",
+      "To show that Becky had already read the whole book before Tom arrived."
+    ],
+    "answer": 0,
+    "explanation": "Twain stresses the book's mystery, its lock and key, and every pupil's curiosity, so Becky's secret look at it feels suspenseful and ironically dangerous."
+  },
+  {
+    "n": 10,
+    "skill": 4,
+    "stem": "Which best describes the tone of the passage?",
+    "options": [
+      "Solemn and terrifying, as if Becky is in mortal danger from the start.",
+      "Bitter and angry, condemning Tom and Becky for their childish behaviour.",
+      "Light, humorous, and ironic, treating a school quarrel and a forbidden book as comic trouble for children.",
+      "Cold and scientific, like a textbook explanation of anatomy."
+    ],
+    "answer": 2,
+    "explanation": "Twain treats Tom and Becky's quarrel and Becky's discovery of the naked frontispiece with playful humour and irony, not solemn terror, bitterness, or scientific detachment."
+  },
+  {
+    "n": 11,
+    "skill": 5,
+    "stem": "What is the function of the opening paragraph about Aunt Polly's kiss?",
+    "options": [
+      "It introduces Mr. Dobbins and explains why he keeps his book locked.",
+      "It explains Tom's sudden light-hearted mood and sets up his hopeful apology to Becky.",
+      "It shows that Becky had already forgiven Tom before they met.",
+      "It describes the schoolroom where the rest of the passage takes place."
+    ],
+    "answer": 1,
+    "explanation": "Aunt Polly's kiss sweeps away Tom's low spirits and makes him light-hearted and happy, which explains why he runs to Becky and apologizes at once."
+  },
+  {
+    "n": 12,
+    "skill": 5,
+    "stem": "What is the function of the final sentences, in which Tom steps in at the door and catches a glimpse of the picture?",
+    "options": [
+      "They show that Tom has decided to forgive Becky and make up with her.",
+      "They prove that Mr. Dobbins has returned and caught Becky himself.",
+      "They end the passage by showing Becky closing the book safely before anyone sees her.",
+      "They create a cliffhanger and reverse the situation: Becky, who wanted Tom punished, is now herself caught in trouble by Tom."
+    ],
+    "answer": 3,
+    "explanation": "The shadow falling on the page and Tom's sudden arrival turn Becky's secret act into a moment of exposure, leaving the reader waiting to see what happens next."
+  }
+];
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>

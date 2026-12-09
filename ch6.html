@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 6 · Mark Twain · 438 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 6 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 6</h2>
+      <p>Monday morning found Tom Sawyer miserable. Monday morning always found him so—because it began another week’s slow suffering in school. He generally began that day with wishing he had had no intervening holiday, it made the going into captivity and fetters again so much more odious.</p>
+      <p>Tom lay thinking. Presently it occurred to him that he wished he was sick; then he could stay home from school. Here was a vague possibility. He canvassed his system. No ailment was found, and he investigated again. This time he thought he could detect colicky symptoms, and he began to encourage them with considerable hope. But they soon grew feeble, and presently died wholly away. He reflected further. Suddenly he discovered something. One of his upper front teeth was loose. This was lucky; he was about to begin to groan, as a “starter,” as he called it, when it occurred to him that if he came into court with that argument, his aunt would pull it out, and that would hurt. So he thought he would hold the tooth in reserve for the present, and seek further. Nothing offered for some little time, and then he remembered hearing the doctor tell about a certain thing that laid up a patient for two or three weeks and threatened to make him lose a finger. So the boy eagerly drew his sore toe from under the sheet and held it up for inspection. But now he did not know the necessary symptoms. However, it seemed well worth while to chance it, so he fell to groaning with considerable spirit.</p>
+      <p>But Sid slept on unconscious.</p>
+      <p>Tom groaned louder, and fancied that he began to feel pain in the toe.</p>
+      <p>No result from Sid.</p>
+      <p>Tom was panting with his exertions by this time. He took a rest and then swelled himself up and fetched a succession of admirable groans.</p>
+      <p>Sid snored on.</p>
+      <p>Tom was aggravated. He said, “Sid, Sid!” and shook him. This course worked well, and Tom began to groan again. Sid yawned, stretched, then brought himself up on his elbow with a snort, and began to stare at Tom. Tom went on groaning. Sid said:</p>
+      <p>“Tom! Say, Tom!” [No response.] “Here, Tom! TOM! What is the matter, Tom?” And he shook him and looked in his face anxiously.</p>
+      <p>Tom moaned out:</p>
+      <p>“Oh, don’t, Sid. Don’t joggle me.”</p>
+      <p>“Why, what’s the matter, Tom? I must call auntie.”</p>
+      <p>“No—never mind. It’ll be over by and by, maybe. Don’t call anybody.”</p>
+      <p>“But I must! Don’t groan so, Tom, it’s awful. How long you been this way?”</p>
+      <p>“Hours. Ouch! Oh, don’t stir so, Sid, you’ll kill me.”</p>
+      <p class="src">Source: Chapter 6, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 438 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  { n: 1, skill: 0, stem: "Which statement best summarizes the central conflict of Tom’s reflections in the opening two paragraphs?",
+    options: ["Tom struggles to accept that his weekend holiday has ended and reluctantly prepares himself for school.",
+      "Tom systematically evaluates potential ailments to escape returning to school without incurring an unwanted medical procedure.",
+      "Tom tries to convince himself that a minor stomachache is serious enough to require a doctor’s visit.",
+      "Tom regrets having stayed healthy over the weekend because he lacks a convincing excuse for Aunt Polly."],
+    answer: 1,
+    explanation: "In paragraphs 1–2, Tom dreads returning to school so intensely that he inspects his body for a usable illness, yet he deliberately avoids invoking his loose tooth because he fears his aunt will pull it out as a cure." },
+  { n: 2, skill: 0, stem: "What is the primary focus of the interaction between Tom and Sid in the latter portion of the passage?",
+    options: ["Sid’s stubborn refusal to believe that Tom is genuinely suffering from a severe injury.",
+      "Tom’s gradual realization that his theatrical groaning is failing to produce real physical pain.",
+      "Tom’s escalating performance of agony to rouse Sid and manipulate him into summoning help.",
+      "Sid’s panic upon discovering that Tom has concealed a serious infection for several hours."],
+    answer: 2,
+    explanation: "After failing to wake Sid with groans alone, Tom physically shakes him awake and then stages a self-sacrificing refusal to call Aunt Polly that ensures Sid will insist on fetching her." },
+  { n: 3, skill: 1, stem: "According to the passage, why does Tom decide not to use his loose upper front tooth as his initial excuse?",
+    options: ["He worries that Aunt Polly will suspect he loosened the tooth deliberately to miss school.",
+      "He anticipates that Aunt Polly’s response to a loose tooth would be to extract it painfully.",
+      "He believes a loose tooth will not keep him out of school for the two or three weeks he desires.",
+      "He fears that groaning about a toothache will fail to wake Sid from a deep sleep."],
+    answer: 1,
+    explanation: "Tom stops himself from groaning because he realizes that “if he came into court with that argument, his aunt would pull it out, and that would hurt,” so he holds the tooth in reserve." },
+  { n: 4, skill: 1, stem: "Which detail accurately reflects Tom’s preparation for using his sore toe as an excuse?",
+    options: ["He recalls a doctor’s account of a serious ailment that could cost a patient a toe.",
+      "He waits until Sid stares at him before drawing his sore toe out from under the sheet.",
+      "He resolves to begin groaning despite being unsure which specific symptoms match the condition.",
+      "He experiences genuine, sharp pain in his toe immediately after holding it up for inspection."],
+    answer: 2,
+    explanation: "Although Tom remembers a doctor describing an ailment affecting a finger rather than a toe and admits “he did not know the necessary symptoms,” he decides it is “well worth while to chance it.”" },
+  { n: 5, skill: 2, stem: "Based on the opening paragraph, what can be inferred about why Tom wishes he “had had no intervening holiday”?",
+    options: ["The contrast between brief freedom and school routine intensifies his dread of returning to class.",
+      "He spent the holiday worrying about unfinished assignments that would be checked on Monday.",
+      "He believes attending school without breaks would eventually persuade his aunt to let him stay home.",
+      "Aunt Polly treated him more severely on Mondays whenever he had enjoyed himself over the weekend."],
+    answer: 0,
+    explanation: "Tom compares returning to school to entering “captivity and fetters” again, implying that tasting temporary freedom during a holiday sharpens his misery when that freedom ends." },
+  { n: 6, skill: 2, stem: "Why does Tom most likely tell Sid, “No—never mind. It’ll be over by and by, maybe. Don’t call anybody”?",
+    options: ["He suddenly realizes his sore toe is healing and genuinely wishes to go back to sleep.",
+      "He hopes to make his suffering appear heroic and desperate, thereby ensuring Sid insists on fetching Aunt Polly.",
+      "He wants to delay Aunt Polly’s arrival until he can invent a better medical explanation for his groaning.",
+      "He fears Sid will expose his deception if Aunt Polly examines the toe too closely."],
+    answer: 1,
+    explanation: "By feigning stoic restraint (“Don’t call anybody”) while simultaneously claiming he has suffered for “Hours” and crying “you’ll kill me,” Tom heightens Sid’s alarm so Sid feels compelled to call Aunt Polly anyway." },
+  { n: 7, skill: 3, stem: "In paragraph 2, the word “canvassed” (“He canvassed his system”) most nearly means:",
+    options: ["campaigned for",
+      "thoroughly examined",
+      "concealed",
+      "strengthened"],
+    answer: 1,
+    explanation: "The very next sentence states that “No ailment was found, and he investigated again,” demonstrating that “canvassed” means systematically surveyed or inspected." },
+  { n: 8, skill: 3, stem: "In paragraph 4, the word “fancied” (“Tom groaned louder, and fancied that he began to feel pain in the toe”) most nearly means:",
+    options: ["imagined",
+      "desired",
+      "noticed",
+      "boasted"],
+    answer: 0,
+    explanation: "Rather than experiencing a real physical sensation (“noticed”) or merely wishing for one (“desired”), Tom puts so much conviction into his groaning that he mentally persuades himself—or imagines—that the toe hurts." },
+  { n: 9, skill: 4, stem: "In the first two paragraphs, why does the author use elevated, solemn expressions such as “captivity and fetters,” “canvassed his system,” and “came into court with that argument”?",
+    options: ["To suggest that Tom’s schooling in St. Petersburg was unusually brutal by historical standards.",
+      "To create comic irony by treating a boy’s ordinary attempt to skip school with the gravity of a serious legal proceeding.",
+      "To illustrate Tom’s advanced vocabulary and mature reasoning skills compared with those of his classmates.",
+      "To build genuine suspense over whether Tom has contracted a life-threatening illness."],
+    answer: 1,
+    explanation: "Mark Twain pairs formal, legalistic diction with a trivial boyhood scheme, using mock-heroic irony to highlight the humorous gap between Tom’s melodrama and reality." },
+  { n: 10, skill: 4, stem: "What is the narrator’s tone toward Tom’s efforts to wake Sid in paragraphs 3 through 8?",
+    options: ["Sympathetic and concerned, emphasizing how exhausting Tom’s discomfort has become.",
+      "Gently satirical and amused, highlighting the absurdity of Tom’s theatrical labor against Sid’s indifference.",
+      "Sharply critical and moralizing, condemning Tom for deceiving his anxious younger brother.",
+      "Detached and clinical, recording Tom’s physical symptoms with objective precision."],
+    answer: 1,
+    explanation: "Phrases such as “panting with his exertions,” “swelled himself up,” and “fetched a succession of admirable groans” playfully mock Tom’s strenuous acting in the face of Sid’s oblivious snoring." },
+  { n: 11, skill: 5, stem: "How do the brief, single-sentence paragraphs describing Sid (“But Sid slept on unconscious,” “No result from Sid,” and “Sid snored on”) function structurally in the passage?",
+    options: ["They slow the narrative pace to shift the reader’s sympathy away from Tom and toward Sid’s need for rest.",
+      "They establish comic timing and rising tension by punctuating Tom’s escalating efforts with repeated failure.",
+      "They signal abrupt leaps forward in time, showing that several hours pass between each of Tom’s groans.",
+      "They reveal Sid’s secret awareness that Tom is faking an illness to avoid going to school."],
+    answer: 1,
+    explanation: "Alternating Tom’s intensifying theatrics with curt, deadpan reports of Sid’s uninterrupted sleep creates rhythmic comedic timing that drives Tom to physically shake his brother." },
+  { n: 12, skill: 5, stem: "What structural shift occurs in the final portion of the extract (paragraphs 8–15) compared with the opening paragraphs?",
+    options: ["The passage shifts from internal deliberation and silent self-diagnosis to external performance and dialogue with Sid.",
+      "The passage moves from an objective summary of school life to a flashback explaining how Tom hurt his toe.",
+      "The narrative transitions from humorous exaggeration to a serious medical confrontation between the brothers.",
+      "The point of view changes from Sid’s limited perspective in the opening to Tom’s first-person narration."],
+    answer: 0,
+    explanation: "Whereas paragraphs 1–2 trace Tom’s private thoughts as he surveys and discards potential excuses, paragraphs 8–15 externalize Tom’s scheme through escalating groans, physical action, and direct speech." }
+];
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>

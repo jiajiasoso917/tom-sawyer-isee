@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 17 · Mark Twain · 451 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 17 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 17</h2>
+      <p>But there was no hilarity in the little town that same tranquil Saturday afternoon. The Harpers, and Aunt Polly's family, were being put into mourning, with great grief and many tears. An unusual quiet possessed the village, although it was ordinarily quiet enough, in all conscience. The villagers conducted their concerns with an absent air, and talked little; but they sighed often. The Saturday holiday seemed a burden to the children. They had no heart in their sports, and gradually gave them up.</p>
+      <p>In the afternoon Becky Thatcher found herself moping about the deserted schoolhouse yard, and feeling very melancholy. But she found nothing there to comfort her. She soliloquized: "Oh, if I only had a brass andiron-knob again! But I haven't got anything now to remember him by." And she choked back a little sob. Presently she stopped, and said to herself: "It was right here. Oh, if it was to do over again, I wouldn't say that—I wouldn't say it for the whole world. But he's gone now; I'll never, never, never see him any more."</p>
+      <p>This thought broke her down, and she wandered away, with tears rolling down her cheeks. Then quite a group of boys and girls—playmates of Tom's and Joe's—came by, and stood looking over the paling fence and talking in reverent tones of how Tom did so-and-so the last time they saw him, and how Joe said this and that small trifle (pregnant with awful prophecy, as they could easily see now!)—and each speaker pointed out the exact spot where the lost lads stood at the time, and then added something like "and I was a-standing just so—just as I am now, and as if you was him—I was as close as that—and he smiled, just this way—and then something seemed to go all over me, like—awful, you know—and I never thought what it meant, of course, but I can see now!"</p>
+      <p>Then there was a dispute about who saw the dead boys last in life, and many claimed that dismal distinction, and offered evidences, more or less tampered with by the witness; and when it was ultimately decided who did see the departed last, and exchanged the last words with them, the lucky parties took upon themselves a sort of sacred importance, and were gaped at and envied by all the rest. One poor chap, who had no other grandeur to offer, said with tolerably manifest pride in the remembrance:</p>
+      <p>"Well, Tom Sawyer he licked me once." But that bid for glory was a failure. Most of the boys could say that, and so that cheapened the distinction too much. The group loitered away, still recalling memories of the lost heroes, in awed voices.</p>
+      <p class="src">Source: Chapter 17, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 451 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  {
+    "n": 1,
+    "skill": 0,
+    "stem": "Which of the following best states the main idea of the passage as a whole?",
+    "options": [
+      "Becky finds a brass andiron-knob in the schoolhouse yard and keeps it to remember Tom.",
+      "Tom and Joe return to the village and surprise everyone at their own funeral.",
+      "The village, believing Tom and Joe are dead, mourns them in quiet grief while the children recall their last moments with awe.",
+      "Aunt Polly punishes Tom for running away to Jackson's Island."
+    ],
+    "answer": 2,
+    "explanation": "The whole passage shows the town in mourning, the children giving up their sports, Becky weeping for Tom, and the boys recalling the lost lads in awed voices."
+  },
+  {
+    "n": 2,
+    "skill": 0,
+    "stem": "Which statement best captures what the passage is mainly about?",
+    "options": [
+      "How a town's grief over the supposedly dead boys turns an ordinary Saturday into solemn remembrance.",
+      "How Becky plans a surprise party for Tom's return.",
+      "How the boys compete to see who can tell the best pirate story.",
+      "How Tom and Joe learn to swim on Jackson's Island."
+    ],
+    "answer": 0,
+    "explanation": "The Saturday holiday becomes a burden, the village is unusually quiet, and everyone dwells on the boys they believe are dead."
+  },
+  {
+    "n": 3,
+    "skill": 1,
+    "stem": "According to the passage, what did Becky wish she still had to remember Tom by?",
+    "options": [
+      "A marble he had given her.",
+      "A letter he had written her.",
+      "A ribbon from her hair.",
+      "A brass andiron-knob."
+    ],
+    "answer": 3,
+    "explanation": "Becky says, \"Oh, if I only had a brass andiron-knob again! But I haven't got anything now to remember him by.\""
+  },
+  {
+    "n": 4,
+    "skill": 1,
+    "stem": "According to the passage, what was the dispute among the boys and girls about?",
+    "options": [
+      "Who would lead their games on Saturday afternoon.",
+      "Who saw the dead boys last in life and exchanged the last words with them.",
+      "Who had found the boys' hiding place on the island.",
+      "Who was to blame for the boys running away."
+    ],
+    "answer": 1,
+    "explanation": "The passage says there was a dispute about who saw the dead boys last in life, and the lucky parties were gaped at and envied."
+  },
+  {
+    "n": 5,
+    "skill": 2,
+    "stem": "What can most reasonably be inferred from Becky saying she would not say \"that\" for the whole world if she could do it over again?",
+    "options": [
+      "She deeply regrets her last words to Tom and wishes she could undo them.",
+      "She is angry with Tom for leaving without saying goodbye.",
+      "She has forgotten what she said to Tom.",
+      "She wants to leave the village and never return."
+    ],
+    "answer": 0,
+    "explanation": "Her tears, her sob, and her repeated \"never, never, never see him any more\" show remorse over words she now believes were her last to him."
+  },
+  {
+    "n": 6,
+    "skill": 2,
+    "stem": "Based on the group pointing out the exact spot where the lost lads stood and treating small trifles as prophecies, what can most reasonably be inferred?",
+    "options": [
+      "The children are trying to frighten Becky.",
+      "The children were present when the boys drowned.",
+      "The children want to feel close to and important in connection with the dead boys, turning ordinary moments into meaningful signs.",
+      "The children do not really believe Tom and Joe are dead."
+    ],
+    "answer": 2,
+    "explanation": "They speak in reverent tones, claim a sacred importance, and are envied, showing they value this connection to the lost heroes."
+  },
+  {
+    "n": 7,
+    "skill": 3,
+    "stem": "As used in the passage, the word \"tranquil\" in \"that same tranquil Saturday afternoon\" most nearly means",
+    "options": [
+      "stormy and frightening.",
+      "calm and peaceful.",
+      "busy and crowded.",
+      "hot and dusty."
+    ],
+    "answer": 1,
+    "explanation": "The town is unusually quiet and the villagers talk little, so \"tranquil\" describes a calm, peaceful afternoon."
+  },
+  {
+    "n": 8,
+    "skill": 3,
+    "stem": "As used in the passage, the word \"dismal\" in \"many claimed that dismal distinction\" most nearly means",
+    "options": [
+      "cheerful and happy.",
+      "brief and unimportant.",
+      "honourable and proud.",
+      "gloomy and depressing."
+    ],
+    "answer": 3,
+    "explanation": "The distinction is seeing the dead boys last, a sad claim made in mourning, so \"dismal\" means gloomy."
+  },
+  {
+    "n": 9,
+    "skill": 4,
+    "stem": "What is Twain's main purpose in describing the unusually quiet village, the villagers sighing, and the children giving up their sports?",
+    "options": [
+      "To make fun of the villagers for being too sad.",
+      "To explain the rules of the boys' pirate games.",
+      "To show how deeply the town's grief over the supposedly dead boys hangs over everyday life.",
+      "To prove that Tom and Joe are still alive on the island."
+    ],
+    "answer": 2,
+    "explanation": "The quiet, the sighing, and the abandoned sports all show that grief has changed ordinary life in the village."
+  },
+  {
+    "n": 10,
+    "skill": 4,
+    "stem": "Which best describes the tone of the passage?",
+    "options": [
+      "Solemn and mournful, with gentle irony.",
+      "Cheerful and light-hearted.",
+      "Angry and bitter.",
+      "Suspenseful and frightening."
+    ],
+    "answer": 0,
+    "explanation": "The passage is full of grief, tears, and quiet mourning, while the boys' competition over the dead and the \"licked me once\" claim add gentle irony."
+  },
+  {
+    "n": 11,
+    "skill": 5,
+    "stem": "What is the function of the first paragraph in the passage?",
+    "options": [
+      "It introduces the boys' pirate adventure on Jackson's Island.",
+      "It establishes the mournful mood and setting: the town in mourning, unusually quiet, with children who have no heart in their sports.",
+      "It resolves the mystery of where Tom and Joe have gone.",
+      "It describes Becky's plan to find Tom."
+    ],
+    "answer": 1,
+    "explanation": "The opening paragraph sets the scene of grief and quiet that shapes everything that follows."
+  },
+  {
+    "n": 12,
+    "skill": 5,
+    "stem": "What is the function of the final sentences, in which a boy says \"Well, Tom Sawyer he licked me once\"?",
+    "options": [
+      "It proves that Tom was a bully who hurt everyone in the village.",
+      "It introduces a new character who will lead the search for the boys.",
+      "It shows that Tom and Joe have returned alive.",
+      "It ends with an ironic anticlimax: being licked by Tom has become a prized claim to glory, yet it is cheapened because most boys could say it, underscoring how heroic the boys have become in death."
+    ],
+    "answer": 3,
+    "explanation": "The bid for glory fails because the distinction is too common, a wry close to a passage that treats the supposedly dead boys as lost heroes."
+  }
+];
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>

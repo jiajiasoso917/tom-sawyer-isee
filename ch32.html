@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 32 · Mark Twain · 439 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 32 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 32</h2>
+      <p>Tuesday afternoon came, and waned to the twilight. The village of St. Petersburg still mourned. The lost children had not been found. Public prayers had been offered up for them, and many and many a private prayer that had the burden of a petition in it; but no good news came from the cave. The majority of the searchers had given up the search and gone back to their daily avocations, saying that it was plain the children could never be found. Mrs. Thatcher was very ill, and a great part of the time delirious. People said it was heartbreaking to hear her call her child, and raise her head and listen a whole minute at a time, then lay it wearily down again with a moan. Aunt Polly had drooped into a settled melancholy, and her gray hair had grown almost white. The village went to its rest on Tuesday night, sad and forlorn.</p>
+      <p>Away in the middle of the night a wild peal burst from the village bells, and in a moment the streets were swarming with frantic half-clad people, who shouted, &quot;Turn out! turn out! they&#x27;re found! they&#x27;re found!&quot; Tin pans and horns were added to the din, the population massed itself and moved toward the river, met the children coming in an open carriage drawn by shouting citizens, thronged around it, joined its homeward march, and swept magnificently up the main street roaring huzzah after huzzah!</p>
+      <p>The village was illuminated; nobody went to bed again; it was the greatest night the little town had ever seen. During the first half-hour a procession of villagers filed through Judge Thatcher&#x27;s house, seized the saved ones and kissed them, squeezed Mrs. Thatcher&#x27;s hand, tried to speak but couldn&#x27;t—and drifted out raining tears all over the place.</p>
+      <p>Aunt Polly&#x27;s happiness was complete, and Mrs. Thatcher&#x27;s nearly so. It would be complete, however, as soon as the messenger dispatched with the great news to the cave should get the word to her husband. Tom lay upon a sofa with an eager auditory about him and told the history of the wonderful adventure, putting in many striking additions to adorn it withal; and closed with a description of how he left Becky and went on an exploring expedition; how he followed two avenues as far as his kite-line would reach; how he followed a third to the fullest stretch of the kite-line, and was about to turn back when he glimpsed a far-off speck that looked like daylight; dropped the line and groped toward it, pushed his head and shoulders through a small hole, and saw the broad Mississippi rolling by!</p>
+      <p class="src">Source: Chapter 32, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 439 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  {
+    "answer": 1,
+    "explanation": "The passage moves from the village's mourning and the abandoned search to the joyful discovery and homecoming of the children, which is its central arc.",
+    "n": 1,
+    "options": [
+      "The village of St. Petersburg searched the cave for the lost children but never found them.",
+      "After days of mourning and lost hope, the village erupts in joy when Tom and Becky are found alive and brought home.",
+      "Tom escapes from the cave by following a kite-line until he finds daylight and the Mississippi River.",
+      "Mrs. Thatcher is very ill and delirious, and Aunt Polly's hair turns almost white from grief."
+    ],
+    "skill": 0,
+    "stem": "Which statement best states the main idea of the passage as a whole?"
+  },
+  {
+    "answer": 3,
+    "explanation": "The passage is structured around that emotional reversal — first sorrow and resignation, then a triumphant, tearful celebration.",
+    "n": 2,
+    "options": [
+      "How the village bells, tin pans, and horns were used to wake the town in the middle of the night.",
+      "How Tom told his adventure to an eager audience while lying on a sofa.",
+      "How Mrs. Thatcher's illness affected the people of St. Petersburg.",
+      "The shift from grief and hopelessness to celebration when the lost children are found."
+    ],
+    "skill": 0,
+    "stem": "Which statement best captures what the passage is mainly about?"
+  },
+  {
+    "answer": 0,
+    "explanation": "The passage states directly that the majority of the searchers had given up the search and returned to their daily work, believing the children could never be found.",
+    "n": 3,
+    "options": [
+      "They gave up the search and went back to their daily avocations, saying it was plain the children could never be found.",
+      "They kept searching the cave day and night until the children were found.",
+      "They rang the village bells and lit up the village to guide the children home.",
+      "They sent a messenger to the cave to tell Mr. Thatcher the great news."
+    ],
+    "skill": 1,
+    "stem": "According to the passage, what did most of the searchers do after the children were not found?"
+  },
+  {
+    "answer": 2,
+    "explanation": "The passage describes exactly this tearful procession through Judge Thatcher's house during the first half-hour.",
+    "n": 4,
+    "options": [
+      "The villagers went back to bed because the village was illuminated all night.",
+      "Tom lay upon a sofa and told the history of the wonderful adventure to an eager audience.",
+      "A procession of villagers filed through Judge Thatcher's house, seized the saved ones and kissed them, squeezed Mrs. Thatcher's hand, and drifted out raining tears.",
+      "A messenger was dispatched to the cave to tell Mr. Thatcher that the children had been found."
+    ],
+    "skill": 1,
+    "stem": "According to the passage, what happened during the first half-hour after the children were brought home?"
+  },
+  {
+    "answer": 1,
+    "explanation": "\"Striking additions to adorn\" the story means Tom added dramatic details to make his tale more impressive for his listeners.",
+    "n": 5,
+    "options": [
+      "Tom was too exhausted to remember the adventure clearly.",
+      "Tom embellished and exaggerated his story to impress his eager audience.",
+      "Tom was afraid the villagers would not believe that he and Becky had escaped.",
+      "Tom had forgotten how he found the way out of the cave."
+    ],
+    "skill": 2,
+    "stem": "What can most reasonably be inferred about Tom from the sentence \"putting in many striking additions to adorn it withal\"?"
+  },
+  {
+    "answer": 3,
+    "explanation": "The passage links her settled melancholy and whitening hair to her distress over the lost children, showing how deeply the worry affected her.",
+    "n": 6,
+    "options": [
+      "Aunt Polly had been working outdoors in the sun while searching the cave.",
+      "Aunt Polly was too old to help with the search for the children.",
+      "Aunt Polly had not slept since the children went missing.",
+      "The grief and worry over Tom had aged Aunt Polly visibly in a short time."
+    ],
+    "skill": 2,
+    "stem": "What can most reasonably be inferred from the detail that Aunt Polly's gray hair \"had grown almost white\"?"
+  },
+  {
+    "answer": 0,
+    "explanation": "\"Waned\" describes the afternoon slowly fading away into twilight, just as the moon wanes by growing smaller.",
+    "n": 7,
+    "options": [
+      "Gradually faded or diminished as the afternoon passed into evening.",
+      "Grew brighter and more intense.",
+      "Suddenly stopped without warning.",
+      "Rose quickly into the sky."
+    ],
+    "skill": 3,
+    "stem": "As used in the passage, what does the word \"waned\" most nearly mean in the sentence \"Tuesday afternoon came, and waned to the twilight\"?"
+  },
+  {
+    "answer": 2,
+    "explanation": "The people are rushing into the streets half-dressed, shouting with excitement — \"frantic\" captures their wild, hurried, emotional state.",
+    "n": 8,
+    "options": [
+      "Calm and orderly.",
+      "Sleepy and slow-moving.",
+      "Wildly excited and distraught, rushing about in a panic of joy.",
+      "Angry and quarrelsome."
+    ],
+    "skill": 3,
+    "stem": "As used in the passage, what does the word \"frantic\" most nearly mean in the phrase \"frantic half-clad people\"?"
+  },
+  {
+    "answer": 1,
+    "explanation": "The contrast heightens the emotional impact of the rescue, turning grief into a triumphant celebration.",
+    "n": 9,
+    "options": [
+      "To show that the villagers were foolish for giving up the search so quickly.",
+      "To emphasize the dramatic reversal from despair to joy and make the rescue feel triumphant.",
+      "To criticize the villagers for celebrating instead of going back to bed.",
+      "To suggest that the children were never really in danger in the cave."
+    ],
+    "skill": 4,
+    "stem": "Why does Twain most likely include the sharp contrast between the village's mourning on Tuesday night and its wild celebration later that night?"
+  },
+  {
+    "answer": 3,
+    "explanation": "The opening is heavy with mourning and melancholy, while the second half bursts with bells, shouting, and celebration.",
+    "n": 10,
+    "options": [
+      "Cold and detached throughout, reporting the events without emotion.",
+      "Mocking and sarcastic toward the villagers and their celebrations.",
+      "Somber and mournful from beginning to end.",
+      "It shifts from sorrowful and forlorn to jubilant and triumphant as the children are found."
+    ],
+    "skill": 4,
+    "stem": "Which statement best describes the tone of the passage?"
+  },
+  {
+    "answer": 0,
+    "explanation": "The first paragraph dwells on mourning, abandoned searches, and illness, so the joyful reversal that follows feels all the more dramatic.",
+    "n": 11,
+    "options": [
+      "It establishes the village's grief, hopelessness, and mourning before the rescue, setting up a sharp contrast with the celebration that follows.",
+      "It describes how Tom escaped from the cave using his kite-line.",
+      "It explains why the village bells were rung in the middle of the night.",
+      "It introduces Judge Thatcher as the most important character in the passage."
+    ],
+    "skill": 5,
+    "stem": "What is the function of the opening paragraph in the passage?"
+  },
+  {
+    "answer": 2,
+    "explanation": "The ending shifts to Tom recounting the escape, giving the reader the explanation of how they got out and casting Tom in the storyteller's role.",
+    "n": 12,
+    "options": [
+      "They show that the villagers no longer believed Tom's story about the cave.",
+      "They explain why Mrs. Thatcher's happiness was only nearly complete.",
+      "They close the passage by showing Tom as the hero storyteller and explaining how the children escaped.",
+      "They suggest that Tom and Becky were rescued by the searchers after all."
+    ],
+    "skill": 5,
+    "stem": "What is the function of the final sentences, in which Tom tells his adventure on the sofa and describes finding daylight and the Mississippi?"
+  }
+]
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>

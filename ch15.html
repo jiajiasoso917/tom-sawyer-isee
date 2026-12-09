@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 15 · Mark Twain · 493 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 15 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 15</h2>
+      <p>A few minutes later Tom was in the shoal water of the bar, wading toward the Illinois shore. Before the depth reached his middle he was halfway over; the current would permit no more wading, now, so he struck out confidently to swim the remaining hundred yards. He swam quartering upstream, but still was swept downward rather faster than he had expected. However, he reached the shore finally, and drifted along till he found a low place and drew himself out. He put his hand on his jacket pocket, found his piece of bark safe, and then struck through the woods, following the shore, with streaming garments. Shortly before ten o'clock he came out into an open place opposite the village, and saw the ferryboat lying in the shadow of the trees and the high bank. Everything was quiet under the blinking stars. He crept down the bank, watching with all his eyes, slipped into the water, swam three or four strokes and climbed into the skiff that did "yawl" duty at the boat's stern. He laid himself down under the thwarts and waited, panting.</p>
+      <p>Presently the cracked bell tapped and a voice gave the order to "cast off." A minute or two later the skiff's head was standing high up, against the boat's swell, and the voyage was begun. Tom felt happy in his success, for he knew it was the boat's last trip for the night. At the end of a long twelve or fifteen minutes the wheels stopped, and Tom slipped overboard and swam ashore in the dusk, landing fifty yards downstream, out of danger of possible stragglers.</p>
+      <p>He flew along unfrequented alleys, and shortly found himself at his aunt's back fence. He climbed over, approached the "ell," and looked in at the sitting-room window, for a light was burning there. There sat Aunt Polly, Sid, Mary, and Joe Harper's mother, grouped together, talking. They were by the bed, and the bed was between them and the door. Tom went to the door and began to softly lift the latch; then he pressed gently and the door yielded a crack; he continued pushing cautiously, and quaking every time it creaked, till he judged he might squeeze through on his knees; so he put his head through and began, warily.</p>
+      <p>"What makes the candle blow so?" said Aunt Polly. Tom hurried up. "Why, that door's open, I believe. Why, of course it is. No end of strange things now. Go 'long and shut it, Sid."</p>
+      <p>Tom disappeared under the bed just in time. He lay and "breathed" himself for a time, and then crept to where he could almost touch his aunt's foot.</p>
+      <p>"But as I was saying," said Aunt Polly, "he warn't bad, so to say—only mischeevous. Only just giddy, and harum-scarum, you know. He warn't any more responsible than a colt. He never meant any harm, and he was the best-hearted boy that ever was"—and she began to cry.</p>
+      <p class="src">Source: Chapter 15, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 493 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  {
+    "n": 1,
+    "skill": 0,
+    "stem": "Which of the following best states the primary focus of the passage?",
+    "options": [
+      "Aunt Polly punishes Sid for leaving the door open.",
+      "Tom decides to become a pirate and never return home.",
+      "Tom secretly crosses the river, rides the ferryboat, and slips into his aunt's house to listen unseen.",
+      "Joe Harper's mother explains why the boys ran away."
+    ],
+    "answer": 2,
+    "explanation": "The passage follows Tom's secret journey home by river and ferry and his hiding in the house to overhear his family."
+  },
+  {
+    "n": 2,
+    "skill": 0,
+    "stem": "Which statement best captures the main idea of the passage as a whole?",
+    "options": [
+      "The ferryboat is the safest way to cross the river at night.",
+      "Tom's nighttime return home is dangerous, secretive, and ends with him overhearing his aunt's loving grief for him.",
+      "Sid is the most responsible boy in the family.",
+      "Aunt Polly believes Tom was a bad and selfish boy."
+    ],
+    "answer": 1,
+    "explanation": "The whole extract centres on Tom's stealthy return and the emotional discovery that his aunt still loves and mourns him."
+  },
+  {
+    "n": 3,
+    "skill": 1,
+    "stem": "According to the passage, what did Tom find safe in his jacket pocket after reaching shore?",
+    "options": [
+      "A candle",
+      "A ferry ticket",
+      "A letter from Joe Harper",
+      "His piece of bark"
+    ],
+    "answer": 3,
+    "explanation": "The passage states that he \"found his piece of bark safe\" in his jacket pocket."
+  },
+  {
+    "n": 4,
+    "skill": 1,
+    "stem": "According to the passage, where did Tom hide when Aunt Polly noticed that the door was open?",
+    "options": [
+      "Under the bed",
+      "Behind the sitting-room curtain",
+      "In the \"ell\" outside the house",
+      "Under the thwarts of the skiff"
+    ],
+    "answer": 0,
+    "explanation": "The passage states, \"Tom disappeared under the bed just in time.\""
+  },
+  {
+    "n": 5,
+    "skill": 2,
+    "stem": "What can most reasonably be inferred from Tom feeling \"happy in his success, for he knew it was the boat's last trip for the night\"?",
+    "options": [
+      "He planned to steal the ferryboat.",
+      "He was glad the ferryboat would sink.",
+      "He believed no more ferry passengers would arrive that night to discover him.",
+      "He wanted to return to the island at once."
+    ],
+    "answer": 2,
+    "explanation": "Knowing it was the last trip means no further travellers were expected, so Tom could feel safer from discovery."
+  },
+  {
+    "n": 6,
+    "skill": 2,
+    "stem": "Based on Aunt Polly's words and her crying, what can most reasonably be inferred about her feelings toward Tom?",
+    "options": [
+      "She is angry at Tom and glad he has gone.",
+      "She believes Tom meant to harm his family.",
+      "She thinks Tom was more responsible than an adult.",
+      "She still loves Tom and remembers him as kind-hearted, even though she grieves for him."
+    ],
+    "answer": 3,
+    "explanation": "She calls him \"the best-hearted boy that ever was\" and cries, showing love and grief rather than anger."
+  },
+  {
+    "n": 7,
+    "skill": 3,
+    "stem": "As used in the passage, the word \"unfrequented\" in \"He flew along unfrequented alleys\" most nearly means —",
+    "options": [
+      "brightly lit and busy",
+      "rarely used or seldom travelled",
+      "crowded with people",
+      "newly built"
+    ],
+    "answer": 1,
+    "explanation": "\"Unfrequented\" describes alleys that few people use, which suits Tom's need to travel unseen."
+  },
+  {
+    "n": 8,
+    "skill": 3,
+    "stem": "As used in the passage, the word \"warily\" in \"so he put his head through and began, warily\" most nearly means —",
+    "options": [
+      "cautiously and watchfully",
+      "quickly and carelessly",
+      "angrily and loudly",
+      "proudly and boldly"
+    ],
+    "answer": 0,
+    "explanation": "Tom is sneaking in and afraid of being heard or seen, so he moves cautiously and watchfully."
+  },
+  {
+    "n": 9,
+    "skill": 4,
+    "stem": "What is Twain's main purpose in describing Tom creeping down the bank, quaking at every creak, and hiding under the bed?",
+    "options": [
+      "To warn readers about the dangers of swimming in a river.",
+      "To condemn Tom for disobeying his aunt.",
+      "To explain how a ferryboat operates at night.",
+      "To create suspense and humour around Tom's secret return home."
+    ],
+    "answer": 3,
+    "explanation": "The detailed stealth, creaking door, and hiding build tension while Tom's predicament remains playful and adventurous."
+  },
+  {
+    "n": 10,
+    "skill": 4,
+    "stem": "Which best describes the tone of the passage?",
+    "options": [
+      "Grim and tragic throughout.",
+      "Stern and moralising.",
+      "Suspenseful yet playful, with an adventurous, light-hearted feel.",
+      "Dull and detached."
+    ],
+    "answer": 2,
+    "explanation": "Tom's secret, risky return is tense, but it is presented as an exciting boyhood adventure, not as tragedy or scolding."
+  },
+  {
+    "n": 11,
+    "skill": 5,
+    "stem": "What is the function of the first paragraph in the passage?",
+    "options": [
+      "It resolves the story by showing Tom back with his family.",
+      "It establishes Tom's secret river crossing and journey toward the village, setting up his arrival at home.",
+      "It introduces Aunt Polly's grief for Tom.",
+      "It explains how Tom became a pirate."
+    ],
+    "answer": 1,
+    "explanation": "The opening paragraph traces Tom's swim, ferry ride, and approach to the village, preparing for his secret entry into the house."
+  },
+  {
+    "n": 12,
+    "skill": 5,
+    "stem": "What is the function of the final paragraph in the passage?",
+    "options": [
+      "It ends the extract by revealing Aunt Polly's loving view of Tom, shifting the focus from his stealth to his family's grief and love.",
+      "It shows Tom returning to Jackson's Island.",
+      "It describes the ferryboat's final trip.",
+      "It introduces Sid as the main character."
+    ],
+    "answer": 0,
+    "explanation": "The last paragraph closes with Aunt Polly's tender defence of Tom and her tears, creating an emotional contrast with his sneaking."
+  }
+];
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>

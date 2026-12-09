@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 26 · Mark Twain · 453 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 26 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 26</h2>
+      <p>About noon the next day the boys arrived at the dead tree; they had come for their tools. Tom was impatient to go to the haunted house; Huck was measurably so, also—but suddenly said: "Lookyhere, Tom, do you know what day it is?" Tom mentally ran over the days of the week, and then quickly lifted his eyes with a startled look in them— "My! I never once thought of it, Huck!" "Well, I didn't neither, but all at once it popped onto me that it was Friday." "Blame it, a body can't be too careful, Huck. We might 'a' got into an awful scrape, tackling such a thing on a Friday."</p>
+      <p> "Might! Better say we would! There's some lucky days, maybe, but Friday ain't." "Any fool knows that. I don't reckon you was the first that found it out, Huck." "Well, I never said I was, did I? And Friday ain't all, neither. I had a rotten bad dream last night—dreampt about rats." "No! Sure sign of trouble. Did they fight?" "No." "Well, that's good, Huck. When they don't fight it's only a sign that there's trouble around, you know. All we got to do is to look mighty sharp and keep out of it. We'll drop this thing for today, and play. Do you know Robin Hood, Huck?"</p>
+      <p> "No. Who's Robin Hood?" "Why, he was one of the greatest men that was ever in England—and the best. He was a robber." "Cracky, I wisht I was. Who did he rob?" "Only sheriffs and bishops and rich people and kings, and such like. But he never bothered the poor. He loved 'em. He always divided up with 'em perfectly square." "Well, he must 'a' been a brick." "I bet you he was, Huck. Oh, he was the noblest man that ever was. They ain't any such men now, I can tell you. He could lick any man in England, with one hand tied behind him; and he could take his yew bow and plug a ten-cent piece every time, a mile and a half."</p>
+      <p> "What's a yew bow?" "I don't know. It's some kind of a bow, of course. And if he hit that dime only on the edge he would set down and cry—and curse. But we'll play Robin Hood—it's nobby fun. I'll learn you." "I'm agreed." So they played Robin Hood all the afternoon, now and then casting a yearning eye down upon the haunted house and passing a remark about the morrow's prospects and possibilities there. As the sun began to sink into the west they took their way homeward athwart the long shadows of the trees and soon were buried from sight in the forests of Cardiff Hill.</p>
+<p class="src">Source: Chapter 26, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 453 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  {
+    "n": 1,
+    "skill": 0,
+    "stem": "Which statement best states the main idea of the passage as a whole?",
+    "options": [
+      "Tom and Huck discover a large treasure hidden in the haunted house on Friday.",
+      "Tom and Huck postpone their visit to the haunted house because Friday and a bad dream seem unlucky, and they spend the afternoon playing Robin Hood instead.",
+      "Robin Hood was a real English hero who robbed only rich people and never harmed the poor.",
+      "Tom teaches Huck how to shoot a yew bow and hit a ten-cent piece from a mile and a half away."
+    ],
+    "answer": 1,
+    "explanation": "The whole passage turns on the boys delaying the haunted-house plan for superstitious reasons and filling the day with Robin Hood play instead."
+  },
+  {
+    "n": 2,
+    "skill": 0,
+    "stem": "Which statement best captures what the passage is mainly about?",
+    "options": [
+      "The history of Robin Hood and his skill with a yew bow in England.",
+      "The boys' discovery of tools at the dead tree and their plan to dig for treasure.",
+      "Huck's dream about rats fighting and the trouble it predicts.",
+      "How superstition delays the boys' haunted-house plan and how they fill the waiting time with imaginative play."
+    ],
+    "answer": 3,
+    "explanation": "The Robin Hood talk and the dream are parts of the larger story of a postponed plan and an afternoon spent playing while the boys wait for the next day."
+  },
+  {
+    "n": 3,
+    "skill": 1,
+    "stem": "According to the passage, why do the boys decide not to go to the haunted house that day?",
+    "options": [
+      "It was Friday, which they considered unlucky, and Huck had dreamed about rats.",
+      "They had lost their tools at the dead tree and could not dig without them.",
+      "Robin Hood warned them that the haunted house was too dangerous.",
+      "It was raining, and the long shadows made the forest too dark to enter."
+    ],
+    "answer": 0,
+    "explanation": "Huck realizes it is Friday, which the boys call unlucky, and his dream about rats is also taken as a sure sign of trouble."
+  },
+  {
+    "n": 4,
+    "skill": 1,
+    "stem": "According to the passage, what had the boys come to the dead tree for?",
+    "options": [
+      "To play Robin Hood all afternoon.",
+      "To hide the tools they had stolen from the village.",
+      "To get their tools.",
+      "To meet Robin Hood under the long shadows of the trees."
+    ],
+    "answer": 2,
+    "explanation": "The passage states directly that they arrived at the dead tree because they had come for their tools."
+  },
+  {
+    "n": 5,
+    "skill": 2,
+    "stem": "What can most reasonably be inferred about Tom from the passage?",
+    "options": [
+      "He does not believe in superstitions and laughs at Huck's fears about Friday.",
+      "He takes superstition seriously enough to postpone a plan he was impatient to carry out.",
+      "He knew Robin Hood personally and learned archery from him in England.",
+      "He is afraid of rats and refuses to go anywhere near the dead tree."
+    ],
+    "answer": 1,
+    "explanation": "Although Tom was impatient to go to the haunted house, he agrees at once to drop the plan for the day once Friday and the dream are mentioned."
+  },
+  {
+    "n": 6,
+    "skill": 2,
+    "stem": "What can most reasonably be inferred from Tom's comment about Huck's dream of rats?",
+    "options": [
+      "A dream about rats fighting would mean that no trouble was coming.",
+      "Huck's dream proves that the haunted house is safe to enter on Friday.",
+      "Tom thinks the dream is meaningless and that only Friday matters.",
+      "The dream is taken as a warning that trouble is nearby, even though the rats did not fight."
+    ],
+    "answer": 3,
+    "explanation": "Tom says the rats not fighting is good, but still only a sign that there is trouble around, so the boys must look sharp and keep out of it."
+  },
+  {
+    "n": 7,
+    "skill": 3,
+    "stem": "As used in the passage, what does the word \"measurably\" mean in \"Huck was measurably so, also\"?",
+    "options": [
+      "To a noticeable degree; considerably.",
+      "In a way that can be measured exactly in inches or pounds.",
+      "Barely; hardly at all.",
+      "Secretly; without showing it at all."
+    ],
+    "answer": 0,
+    "explanation": "\"Measurably\" here means Huck was impatient to a clear, noticeable extent, just as Tom was."
+  },
+  {
+    "n": 8,
+    "skill": 3,
+    "stem": "As used in the passage, what does the word \"nobby\" mean in \"it's nobby fun\"?",
+    "options": [
+      "Boring and dull.",
+      "Dangerous and frightening.",
+      "Stylish, excellent, and fashionable; first-rate fun.",
+      "Quiet and peaceful."
+    ],
+    "answer": 2,
+    "explanation": "Tom uses \"nobby\" as slang for splendid, first-rate fun to persuade Huck to play Robin Hood."
+  },
+  {
+    "n": 9,
+    "skill": 4,
+    "stem": "What is Twain's main purpose in the long description of Robin Hood?",
+    "options": [
+      "To prove that Robin Hood was a real historical figure who lived in England.",
+      "To show how Tom admires a heroic outlaw who helps the poor, and to make the boys' imaginative play vivid and appealing.",
+      "To teach readers how to shoot a yew bow and hit a ten-cent piece from a mile and a half away.",
+      "To warn readers that robbing rich people is a sensible way to become noble."
+    ],
+    "answer": 1,
+    "explanation": "Tom's admiring, exaggerated account of Robin Hood explains why the boys are eager to play him and makes their game feel heroic."
+  },
+  {
+    "n": 10,
+    "skill": 4,
+    "stem": "Which statement best describes the tone of the passage?",
+    "options": [
+      "Solemn and mournful, as if the boys are facing a tragedy.",
+      "Angry and scolding, criticizing the boys for believing in superstition.",
+      "Cold and scientific, presenting facts about Friday and dreams without feeling.",
+      "Playful and lighthearted, with a humorous view of the boys' superstitions and exaggerations."
+    ],
+    "answer": 3,
+    "explanation": "Twain treats Friday, the rat dream, and Robin Hood's impossible archery with affectionate humour rather than solemnity or anger."
+  },
+  {
+    "n": 11,
+    "skill": 5,
+    "stem": "What is the function of the opening paragraph in the passage?",
+    "options": [
+      "It introduces the boys at the dead tree, shows their impatience to visit the haunted house, and then presents the discovery that it is Friday, which changes their plan.",
+      "It describes Robin Hood's skill with a yew bow and his habit of robbing rich people.",
+      "It concludes the story by showing the boys going home at sunset.",
+      "It explains how Huck dreamed about rats fighting and what the dream predicted."
+    ],
+    "answer": 0,
+    "explanation": "The opening sets up the boys' goal and then the Friday discovery that causes the delay, which drives the rest of the passage."
+  },
+  {
+    "n": 12,
+    "skill": 5,
+    "stem": "What is the function of the final paragraph in the passage?",
+    "options": [
+      "It proves that the boys found treasure in the haunted house that afternoon.",
+      "It shows the boys entering the haunted house that night despite their fears.",
+      "It closes the scene by showing the afternoon of Robin Hood play, the boys still thinking about the haunted house, and their departure home at sunset, looking ahead to the morrow.",
+      "It introduces a new character who joins the boys on Cardiff Hill."
+    ],
+    "answer": 2,
+    "explanation": "The ending moves from the game to the boys' yearning looks at the haunted house and their walk home, closing the day while keeping the next day's plan in view."
+  }
+];
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>

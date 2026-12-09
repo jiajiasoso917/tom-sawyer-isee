@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 28 · Mark Twain · 452 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 28 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 28</h2>
+      <p>That night Tom and Huck were ready for their adventure. They hung about the neighborhood of the tavern until after nine, one watching the alley at a distance and the other the tavern door. Nobody entered the alley or left it; nobody resembling the Spaniard entered or left the tavern door. The night promised to be a fair one; so Tom went home with the understanding that if a considerable degree of darkness came on, Huck was to come and “maow,” whereupon he would slip out and try the keys. But the night remained clear, and Huck closed his watch and retired to bed in an empty sugar hogshead about twelve.</p>
+      <p>Tuesday the boys had the same ill luck. Also Wednesday. But Thursday night promised better. Tom slipped out in good season with his aunt’s old tin lantern, and a large towel to blindfold it with. He hid the lantern in Huck’s sugar hogshead and the watch began. An hour before midnight the tavern closed up and its lights (the only ones thereabouts) were put out. No Spaniard had been seen. Nobody had entered or left the alley. Everything was auspicious. The blackness of darkness reigned, the perfect stillness was interrupted only by occasional mutterings of distant thunder.</p>
+      <p>Tom got his lantern, lit it in the hogshead, wrapped it closely in the towel, and the two adventurers crept in the gloom toward the tavern. Huck stood sentry and Tom felt his way into the alley. Then there was a season of waiting anxiety that weighed upon Huck’s spirits like a mountain. He began to wish he could see a flash from the lantern—it would frighten him, but it would at least tell him that Tom was alive yet. It seemed hours since Tom had disappeared.</p>
+      <p>Surely he must have fainted; maybe he was dead; maybe his heart had burst under terror and excitement. In his uneasiness Huck found himself drawing closer and closer to the alley; fearing all sorts of dreadful things, and momentarily expecting some catastrophe to happen that would take away his breath. There was not much to take away, for he seemed only able to inhale it by thimblefuls, and his heart would soon wear itself out, the way it was beating. Suddenly there was a flash of light and Tom came tearing by him: “Run!” said he; “run, for your life!”</p>
+      <p>He needn’t have repeated it; once was enough; Huck was making thirty or forty miles an hour before the repetition was uttered. The boys never stopped till they reached the shed of a deserted slaughter-house at the lower end of the village. Just as they got within its shelter the storm burst and the rain poured down.</p>
+      <p class="src">Source: Chapter 28, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 452 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  {
+    "n": 1,
+    "skill": 0,
+    "stem": "Which statement best states the main idea of the passage as a whole?",
+    "options": [
+      "Tom and Huck find the Spaniard's treasure hidden in the tavern alley.",
+      "Tom and Huck watch the tavern for several nights, and on Thursday night their secret search ends in a sudden, frightening flight as a storm breaks.",
+      "Huck moves into a sugar hogshead and sleeps there every night.",
+      "A thunderstorm destroys the tavern and the village."
+    ],
+    "answer": 1,
+    "explanation": "The passage follows the boys' repeated watch, the Thursday night attempt, Huck's anxious waiting, and their sudden run to shelter as the storm bursts."
+  },
+  {
+    "n": 2,
+    "skill": 0,
+    "stem": "Which statement best captures what the passage is mainly about?",
+    "options": [
+      "How Tom tricks his aunt into lending him her lantern.",
+      "Why the Spaniard never enters the tavern on Tuesday or Wednesday.",
+      "How Huck learns to breathe slowly when he is frightened.",
+      "How two boys' patient, nighttime watch for a mysterious man turns into anxious waiting and a hasty escape."
+    ],
+    "answer": 3,
+    "explanation": "The central thread is the boys' watch for the Spaniard, Huck's fear while Tom is in the alley, and their escape, not a trick, an explanation for the Spaniard's absence, or a lesson in breathing."
+  },
+  {
+    "n": 3,
+    "skill": 1,
+    "stem": "According to the passage, what does Tom take with him on Thursday night, and what does he do with the lantern before the watch begins?",
+    "options": [
+      "His aunt's old tin lantern and a large towel to blindfold it with; he hides the lantern in Huck's sugar hogshead.",
+      "A sugar hogshead and a towel; he lights the lantern in the tavern.",
+      "A map of the alley and a candle; he leaves them by the tavern door.",
+      "His aunt's lantern and a rope; he hangs the lantern from the tavern roof."
+    ],
+    "answer": 0,
+    "explanation": "The passage says Tom slipped out with his aunt's old tin lantern and a large towel to blindfold it with, and he hid the lantern in Huck's sugar hogshead."
+  },
+  {
+    "n": 4,
+    "skill": 1,
+    "stem": "According to the passage, where do Tom and Huck run to after Tom shouts \"Run!\"?",
+    "options": [
+      "To Tom's aunt's house at the top of the village.",
+      "To the tavern, where they hide behind the door.",
+      "To the shed of a deserted slaughter-house at the lower end of the village.",
+      "To the sugar hogshead where Huck sleeps."
+    ],
+    "answer": 2,
+    "explanation": "The passage states that the boys never stopped till they reached the shed of a deserted slaughter-house at the lower end of the village."
+  },
+  {
+    "n": 5,
+    "skill": 2,
+    "stem": "What can most reasonably be inferred about Huck while Tom is in the alley?",
+    "options": [
+      "Huck is bored and falls asleep while he waits.",
+      "Huck fears Tom may be dead or in danger, imagining the worst while he waits in silence.",
+      "Huck is angry that Tom took the lantern away from him.",
+      "Huck decides to abandon Tom and go home alone."
+    ],
+    "answer": 1,
+    "explanation": "Huck thinks Tom may have fainted, may be dead, or that his heart had burst, and he expects some catastrophe, which shows fearful imagining of the worst."
+  },
+  {
+    "n": 6,
+    "skill": 2,
+    "stem": "What can most reasonably be inferred from Tom's sudden shout of \"Run!\" and Huck's immediate flight?",
+    "options": [
+      "The boys had found the treasure and were carrying it away.",
+      "Tom had decided to give up the search and go home for the night.",
+      "The Spaniard had invited the boys inside the tavern.",
+      "Something alarming happened in or near the alley that made escape urgent."
+    ],
+    "answer": 3,
+    "explanation": "Tom comes tearing by, shouts \"Run!\" and \"run, for your life!\", and Huck runs at once without stopping, which implies sudden danger rather than success, surrender, or an invitation."
+  },
+  {
+    "n": 7,
+    "skill": 3,
+    "stem": "As used in the passage, what does the word \"auspicious\" mean in \"Everything was auspicious\"?",
+    "options": [
+      "Favourable; promising good fortune or success.",
+      "Frightening; full of danger.",
+      "Dark; impossible to see through.",
+      "Silent; completely still."
+    ],
+    "answer": 0,
+    "explanation": "The dark, quiet night and the empty alley make conditions favourable for the boys' secret watch, so \"auspicious\" means promising good fortune."
+  },
+  {
+    "n": 8,
+    "skill": 3,
+    "stem": "As used in the passage, what does the word \"sentry\" mean in \"Huck stood sentry\"?",
+    "options": [
+      "A prisoner kept locked inside.",
+      "A messenger carrying a letter.",
+      "A guard on watch; a lookout.",
+      "A thief hiding in the dark."
+    ],
+    "answer": 2,
+    "explanation": "Huck stays outside to watch while Tom goes into the alley, so \"sentry\" means a guard on watch."
+  },
+  {
+    "n": 9,
+    "skill": 4,
+    "stem": "Why does Twain include Huck's imagined fears — that Tom may have fainted, may be dead, or that his heart had burst — while Huck waits outside?",
+    "options": [
+      "To prove that Huck is too cowardly to help Tom ever again.",
+      "To build suspense and let the reader feel Huck's fear and the danger of the secret watch.",
+      "To explain how a tin lantern is lit and wrapped in a towel.",
+      "To show that the boys had already given up the search."
+    ],
+    "answer": 1,
+    "explanation": "The imagined deaths and expected catastrophe heighten tension while nothing is yet seen or heard, drawing the reader into Huck's anxious waiting."
+  },
+  {
+    "n": 10,
+    "skill": 4,
+    "stem": "Which statement best describes the tone of the passage?",
+    "options": [
+      "Cheerful and light-hearted throughout.",
+      "Formal and scientific, like a report.",
+      "Angry and bitter toward the boys.",
+      "Tense and suspenseful, with dark, stormy atmosphere and sudden alarm."
+    ],
+    "answer": 3,
+    "explanation": "The blackness, stillness, distant thunder, waiting anxiety, and sudden shout of \"Run!\" create a tense, suspenseful tone."
+  },
+  {
+    "n": 11,
+    "skill": 5,
+    "stem": "What is the function of the opening paragraph in the passage?",
+    "options": [
+      "It introduces the boys' plan and signal — Tom will slip out and try the keys if Huck \"maows\" — and sets up the nighttime watch at the tavern.",
+      "It reveals that the boys have already found the Spaniard's treasure.",
+      "It describes the storm that ends the passage.",
+      "It explains the Spaniard's identity and history."
+    ],
+    "answer": 0,
+    "explanation": "The opening paragraph establishes the adventure, the watch on the alley and the tavern door, and the agreed signal, giving the reader the plan that the rest of the passage follows."
+  },
+  {
+    "n": 12,
+    "skill": 5,
+    "stem": "What is the function of the final paragraph in the passage?",
+    "options": [
+      "It proves that the boys found the treasure in the slaughter-house.",
+      "It ends the scene quietly, with the boys going home safely to bed.",
+      "It provides the climax and close of the scene: the sudden flight, the boys' run to shelter, and the storm bursting just as they reach it.",
+      "It introduces a new character who will help the boys in the next chapter."
+    ],
+    "answer": 2,
+    "explanation": "The final paragraph turns waiting into action — Tom's shout, the run, and the storm breaking as they reach shelter — closing the episode at its most dramatic moment."
+  }
+];
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>

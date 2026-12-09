@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 23 · Mark Twain · 407 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 23 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 23</h2>
+      <p>At last the sleepy atmosphere was stirred—and vigorously: the murder trial came on in the court. It became the absorbing topic of village talk immediately. Tom could not get away from it. Every reference to the murder sent a shudder to his heart, for his troubled conscience and fears almost persuaded him that these remarks were put forth in his hearing as "feelers"; he did not see how he could be suspected of knowing anything about the murder, but still he could not be comfortable in the midst of this gossip. It kept him in a cold shiver all the time. He took Huck to a lonely place to have a talk with him. It would be some relief to unseal his tongue for a little while; to divide his burden of distress with another sufferer. Moreover, he wanted to assure himself that Huck had remained discreet. "Huck, have you ever told anybody about—that?" "'Bout what?" "You know what." "Oh—'course I haven't." "Never a word?" "Never a solitary word, so help me. What makes you ask?" "Well, I was afeard." "Why, Tom Sawyer, we wouldn't be alive two days if that got found out. You know that." Tom felt more comfortable. After a pause: "Huck, they couldn't anybody get you to tell, could they?" "Get me to tell? Why, if I wanted that halfbreed devil to drownd me they could get me to tell. They ain't no different way." "Well, that's all right, then. I reckon we're safe as long as we keep mum. But let's swear again, anyway. It's more surer." "I'm agreed." So they swore again with dread solemnities. "What is the talk around, Huck? I've heard a power of it." "Talk? Well, it's just Muff Potter, Muff Potter, Muff Potter all the time. It keeps me in a sweat, constant, so's I want to hide som'ers." "That's just the same way they go on round me. I reckon he's a goner. Don't you feel sorry for him, sometimes?" "Most always—most always. He ain't no account; but then he hain't ever done anything to hurt anybody. Just fishes a little, to get money to get drunk on—and loafs around considerable; but lord, we all do that—leastways most of us—preachers and such like. But he's kind of good—he give me half a fish, once, when there warn't enough for two; and lots of times he's kind of stood by me when I was out of luck."</p>
+      <p class="src">Source: Chapter 23, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 407 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  {
+    "n": 1,
+    "skill": 0,
+    "stem": "Which statement best states the main idea of the passage as a whole?",
+    "options": [
+      "Tom and Huck enjoy hearing the village gossip about the murder trial.",
+      "As the murder trial begins, Tom is tormented by fear and guilt, so he checks that Huck has kept their secret and renews their oath, while both boys pity Muff Potter.",
+      "Muff Potter is proved guilty because everyone in the village talks about him.",
+      "Huck teaches Tom how to fish and how to avoid trouble with the law."
+    ],
+    "answer": 1,
+    "explanation": "The passage centres on Tom's fear as the trial stirs the village, his secret talk and renewed oath with Huck, and their pity for Potter."
+  },
+  {
+    "n": 2,
+    "skill": 0,
+    "stem": "Which statement best captures what the passage is mainly about?",
+    "options": [
+      "How the court proves that Muff Potter committed the murder.",
+      "How Tom becomes a hero by telling the truth about the murder.",
+      "How the village celebrates the start of the murder trial.",
+      "Tom's guilty conscience and fear as the trial approaches, and his private talk with Huck about keeping their secret."
+    ],
+    "answer": 3,
+    "explanation": "No verdict is reached and Tom does not tell the truth; the passage focuses on his anxiety and the boys' secret conversation."
+  },
+  {
+    "n": 3,
+    "skill": 1,
+    "stem": "According to the passage, why does Tom take Huck to a lonely place to talk?",
+    "options": [
+      "To get relief by sharing his burden of distress and to make sure Huck had remained discreet.",
+      "To tell Huck that he plans to testify at the trial.",
+      "To hide from Muff Potter.",
+      "To ask Huck to leave town with him."
+    ],
+    "answer": 0,
+    "explanation": "The passage says it would be some relief to unseal his tongue and divide his burden, and Tom wanted to assure himself that Huck had remained discreet."
+  },
+  {
+    "n": 4,
+    "skill": 1,
+    "stem": "According to Huck, which statement about Muff Potter is true?",
+    "options": [
+      "Potter threatened to kill Tom and Huck if they told what they knew.",
+      "Potter confessed to the murder.",
+      "Potter never hurt anybody, fishes to get money to get drunk, and once gave Huck half a fish when there was not enough for two.",
+      "Potter is a wealthy man who often helps the preachers."
+    ],
+    "answer": 2,
+    "explanation": "Huck says Potter \"hain't ever done anything to hurt anybody\" and describes the half-fish kindness."
+  },
+  {
+    "n": 5,
+    "skill": 2,
+    "stem": "What can most reasonably be inferred about Tom's feeling that remarks about the murder were put forth in his hearing as \"feelers\"?",
+    "options": [
+      "The villagers already know Tom witnessed the murder and are testing him.",
+      "His troubled conscience makes him interpret ordinary gossip as if it were aimed at discovering what he knows.",
+      "Tom wants the villagers to ask him directly about the murder.",
+      "Tom is certain that no one suspects him of knowing anything."
+    ],
+    "answer": 1,
+    "explanation": "The passage says his troubled conscience and fears \"almost persuaded him\" the remarks were feelers, although he did not see how he could be suspected."
+  },
+  {
+    "n": 6,
+    "skill": 2,
+    "stem": "What can most reasonably be inferred from Huck's warning, \"we wouldn't be alive two days if that got found out\"?",
+    "options": [
+      "Injun Joe is already dead.",
+      "The boys plan to confess at the trial very soon.",
+      "The villagers would reward the boys for telling the truth.",
+      "The boys believe the real murderer would kill them if their secret were revealed."
+    ],
+    "answer": 3,
+    "explanation": "Huck links telling with death, and he has just said Injun Joe would drown him if he told; the danger comes from the murderer, not from the court."
+  },
+  {
+    "n": 7,
+    "skill": 3,
+    "stem": "As used in the passage, what does the word \"discreet\" mean in \"he wanted to assure himself that Huck had remained discreet\"?",
+    "options": [
+      "Careful not to reveal the secret.",
+      "Loud and boastful about what he knew.",
+      "Angry and eager to confess.",
+      "Confused about what had happened."
+    ],
+    "answer": 0,
+    "explanation": "Tom checks whether Huck has kept quiet; discreet means careful and silent about a secret."
+  },
+  {
+    "n": 8,
+    "skill": 3,
+    "stem": "As used in the passage, what does \"dread solemnities\" mean in \"So they swore again with dread solemnities\"?",
+    "options": [
+      "Joking, playful ceremonies.",
+      "Quick, careless promises.",
+      "Serious, fearful, formal seriousness when making the oath.",
+      "Loud arguments."
+    ],
+    "answer": 2,
+    "explanation": "They repeat the oath with fear and gravity; solemnities are formal, serious acts, and dread shows their fear."
+  },
+  {
+    "n": 9,
+    "skill": 4,
+    "stem": "What is Twain's main purpose in the opening paragraph of the passage?",
+    "options": [
+      "To explain the court's legal procedure in detail.",
+      "To show how the coming trial stirs the whole village and torments Tom with fear and guilt.",
+      "To praise Muff Potter as a hero.",
+      "To describe the summer weather in the village."
+    ],
+    "answer": 1,
+    "explanation": "The opening shows the trial becoming the absorbing topic everywhere and Tom unable to escape it, shuddering at every reference to the murder."
+  },
+  {
+    "n": 10,
+    "skill": 4,
+    "stem": "Which statement best describes the tone of the passage?",
+    "options": [
+      "Lighthearted and comic throughout.",
+      "Solemn and formal, like a legal report.",
+      "Romantic and sentimental.",
+      "Tense and uneasy, with moments of sympathy for Potter and dark humour in the boys' talk."
+    ],
+    "answer": 3,
+    "explanation": "Cold shivers, fear and dread dominate, yet Huck's plain speech about Potter adds sympathy and wry humour."
+  },
+  {
+    "n": 11,
+    "skill": 5,
+    "stem": "What is the function of the opening paragraph in the passage?",
+    "options": [
+      "It establishes the murder trial as the central pressure on Tom and shows his fearful, guilty state.",
+      "It announces the trial's verdict.",
+      "It introduces Muff Potter's defence lawyer.",
+      "It explains how Tom will escape from town."
+    ],
+    "answer": 0,
+    "explanation": "The opening sets the trial as the absorbing topic everywhere and shows Tom shuddering at every reference, framing the rest of the passage."
+  },
+  {
+    "n": 12,
+    "skill": 5,
+    "stem": "What is the function of Huck's final speech about Muff Potter?",
+    "options": [
+      "It proves that Potter committed the murder.",
+      "It announces the trial's verdict.",
+      "It humanizes Potter and deepens the boys' pity and guilt, contrasting with the village gossip that treats Potter as only a name.",
+      "It ends the passage by introducing a new character."
+    ],
+    "answer": 2,
+    "explanation": "Huck's examples — Potter never hurt anybody and gave him half a fish — make Potter sympathetic, so the boys' silence feels heavier."
+  }
+];
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>

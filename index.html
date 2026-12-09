@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+
+  .chapter-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:640px) { .chapter-grid { grid-template-columns:1fr; } }
+  .chapter-card h2 { font-size:20px; margin:0 0 4px; }
+  .chapter-card .meta { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); margin-bottom:8px; }
+  .chapter-card p.desc { font-size:15px; margin:0 0 12px; }
+  .total { text-align:center; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">M2 Education &middot; Teacher Elise &middot; ISEE Upper Level (Grades 9&ndash;12)</div>
+    <h1>The Adventures of Tom Sawyer &mdash; ISEE Upper Level</h1>
+    <div class="sub">35 chapters &middot; 420 questions &middot; Mark Twain</div>
+  </header>
+
+  <div class="instructions">Choose a chapter below. Each chapter has one continuous extract from <em>The Adventures of Tom Sawyer</em> and 12 multiple-choice questions (2 each on Main Idea, Detail / Evidence, Inference, Vocabulary in Context, Author&rsquo;s Purpose / Tone, and Structure / Function). Fill in your name and class on the chapter page, click any option (A&ndash;D) for immediate answer verification and a full explanation, and your score out of 12 updates as you go. No login needed.</div>
+
+  <div class="chapter-grid">
+    <div class="card chapter-card">
+      <h2>Chapter 1</h2>
+      <div class="meta">459 words &middot; 12 questions</div>
+      <p class="desc">Aunt Polly questions Tom about swimming — and the sewn shirt collar.</p>
+      <a class="btn" href="ch1.html">Start Chapter 1</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 2</h2>
+      <div class="meta">453 words &middot; 12 questions</div>
+      <p class="desc">Tom and the whitewash brush.</p>
+      <a class="btn" href="ch2.html">Start Chapter 2</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 3</h2>
+      <div class="meta">370 words &middot; 12 questions</div>
+      <p class="desc">Tom sulks in a corner after the scolding; cousin Mary comes home.</p>
+      <a class="btn" href="ch3.html">Start Chapter 3</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 4</h2>
+      <div class="meta">542 words &middot; 12 questions</div>
+      <p class="desc">Sunday school — Mr. Walters and his little speech.</p>
+      <a class="btn" href="ch4.html">Start Chapter 4</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 5</h2>
+      <div class="meta">400 words &middot; 12 questions</div>
+      <p class="desc">The cracked bell rings; the small church fills for the Sunday service.</p>
+      <a class="btn" href="ch5.html">Start Chapter 5</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 6</h2>
+      <div class="meta">438 words &middot; 12 questions</div>
+      <p class="desc">Monday morning finds Tom miserable — another week of school begins.</p>
+      <a class="btn" href="ch6.html">Start Chapter 6</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 7</h2>
+      <div class="meta">463 words &middot; 12 questions</div>
+      <p class="desc">A drowsy schoolroom afternoon &mdash; Tom, Joe Harper, and a tick on a slate.</p>
+      <a class="btn" href="ch7.html">Start Chapter 7</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 8</h2>
+      <div class="meta">430 words &middot; 12 questions</div>
+      <p class="desc">Tom daydreams of becoming a pirate &mdash; the Black Avenger of the Spanish Main.</p>
+      <a class="btn" href="ch8.html">Start Chapter 8</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 9</h2>
+      <div class="meta">470 words &middot; 12 questions</div>
+      <p class="desc">Tom slips out at midnight with Huckleberry Finn to the old Western graveyard.</p>
+      <a class="btn" href="ch9.html">Start Chapter 9</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 10</h2>
+      <div class="meta">486 words &middot; 12 questions</div>
+      <p class="desc">Tom and Huck swear a blood oath to keep mum.</p>
+      <a class="btn" href="ch10.html">Start Chapter 10</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 11</h2>
+      <div class="meta">440 words &middot; 12 questions</div>
+      <p class="desc">The murder news electrifies the village &mdash; Muff Potter is blamed, and the town crowds into the graveyard.</p>
+      <a class="btn" href="ch11.html">Start Chapter 11</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 12</h2>
+      <div class="meta">454 words &middot; 12 questions</div>
+      <p class="desc">Becky Thatcher is ill, and Aunt Polly tries her quack remedies on a miserable Tom &mdash; including the water treatment.</p>
+      <a class="btn" href="ch12.html">Start Chapter 12</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 13</h2>
+      <div class="meta">436 words &middot; 12 questions</div>
+      <p class="desc">Tom and Joe Harper, both feeling driven out by home, make a pact to run away and become pirates.</p>
+      <a class="btn" href="ch13.html">Start Chapter 13</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 14</h2>
+      <div class="meta">465 words &middot; 12 questions</div>
+      <p class="desc">Morning comes to the island camp &mdash; Tom watches a worm, ants, a lady-bug, and the birds as nature wakes.</p>
+      <a class="btn" href="ch14.html">Start Chapter 14</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 15</h2>
+      <div class="meta">493 words &middot; 12 questions</div>
+      <p class="desc">Tom secretly swims home, rides the ferryboat, and hides under Aunt Polly&rsquo;s bed to overhear her grief for him.</p>
+      <a class="btn" href="ch15.html">Start Chapter 15</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 16</h2>
+      <div class="meta">467 words &middot; 12 questions</div>
+      <p class="desc">A day of turtle eggs, swimming, and a sand-ring circus on the island &mdash; until Tom writes &ldquo;BECKY&rdquo; in the sand.</p>
+      <a class="btn" href="ch16.html">Start Chapter 16</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 17</h2>
+      <div class="meta">451 words &middot; 12 questions</div>
+      <p class="desc">The village mourns the supposedly dead boys &mdash; Becky weeps for Tom, and the children compete over who saw them last.</p>
+      <a class="btn" href="ch17.html">Start Chapter 17</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 18</h2>
+      <div class="meta">494 words &middot; 12 questions</div>
+      <p class="desc">Tom&rsquo;s secret return for his own funeral &mdash; and the Monday breakfast, when Aunt Polly reproaches him and he claims he dreamt about her.</p>
+      <a class="btn" href="ch18.html">Start Chapter 18</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 19</h2>
+      <div class="meta">479 words &middot; 12 questions</div>
+      <p class="desc">Tom comes home to Aunt Polly&rsquo;s anger &mdash; Sereny Harper has learned from Joe that his dream was a trick, and Tom tries to explain the kinder reason he came home that night.</p>
+      <a class="btn" href="ch19.html">Start Chapter 19</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 20</h2>
+      <div class="meta">484 words &middot; 12 questions</div>
+      <p class="desc">Tom apologizes to Becky, she refuses him, and Becky &mdash; eager to see Tom flogged &mdash; opens Mr. Dobbins&rsquo;s locked anatomy book just as Tom steps in.</p>
+      <a class="btn" href="ch20.html">Start Chapter 20</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 21</h2>
+      <div class="meta">490 words &middot; 12 questions</div>
+      <p class="desc">Mr. Dobbins grows severer as Examination Day nears &mdash; the smaller boys plot revenge, and the crowded Examination Evening arrives.</p>
+      <a class="btn" href="ch21.html">Start Chapter 21</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 22</h2>
+      <div class="meta">466 words &middot; 12 questions</div>
+      <p class="desc">Tom joins the Cadets of Temperance, waits for Judge Frazer&rsquo;s funeral, and finds each new vacation thrill &mdash; diary, minstrel show, the Fourth, the circus &mdash; fading fast.</p>
+      <a class="btn" href="ch22.html">Start Chapter 22</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 23</h2>
+      <div class="meta">407 words &middot; 12 questions</div>
+      <p class="desc">The murder trial stirs the village &mdash; Tom, tormented by fear and guilt, takes Huck aside to check their secret and renew their oath, and both boys pity Muff Potter.</p>
+      <a class="btn" href="ch23.html">Start Chapter 23</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 24</h2>
+      <div class="meta">408 words &middot; 12 questions</div>
+      <p class="desc">Tom is a glittering hero by day and terrified by night &mdash; Injun Joe is still free, and a detective from St. Louis only &ldquo;finds a clew.&rdquo;</p>
+      <a class="btn" href="ch24.html">Start Chapter 24</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 25</h2>
+      <div class="meta">432 words &middot; 12 questions</div>
+      <p class="desc">Tom gets a raging desire to dig for hidden treasure &mdash; and recruits the willing Huck to hunt robbers&rsquo; hoards under haunted houses and dead-limb trees.</p>
+      <a class="btn" href="ch25.html">Start Chapter 25</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 26</h2>
+      <div class="meta">453 words &middot; 12 questions</div>
+      <p class="desc">Friday is unlucky and a dream of rats spells trouble, so the boys drop the haunted-house plan and spend the afternoon playing Robin Hood instead.</p>
+      <a class="btn" href="ch26.html">Start Chapter 26</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 27</h2>
+      <div class="meta">430 words &middot; 12 questions</div>
+      <p class="desc">Tom wonders whether the treasure adventure was only a dream &mdash; until Huck&rsquo;s own memories of the broken stairs and the patch-eyed Spanish devil prove it was real.</p>
+      <a class="btn" href="ch27.html">Start Chapter 27</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 28</h2>
+      <div class="meta">452 words &middot; 12 questions</div>
+      <p class="desc">Tom and Huck watch the tavern for the Spaniard night after night &mdash; and on Thursday night the watch ends in a sudden shout of &ldquo;Run!&rdquo; and a dash to shelter as the storm breaks.</p>
+      <a class="btn" href="ch28.html">Start Chapter 28</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 29</h2>
+      <div class="meta">382 words &middot; 12 questions</div>
+      <p class="desc">The Thatchers are back and Becky&rsquo;s long-promised picnic is on &mdash; Tom stays up hoping for Huck&rsquo;s &ldquo;maow,&rdquo; but no signal comes, and the outing ends with a new plan: ice-cream at the Widow Douglas&rsquo;.</p>
+      <a class="btn" href="ch29.html">Start Chapter 29</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 30</h2>
+      <div class="meta">452 words &middot; 12 questions</div>
+      <p class="desc">At dawn on Sunday Huck gropes up the hill to the old Welshman&rsquo;s door &mdash; and hears how a sneeze spoiled the ambush and let the villains slip away.</p>
+      <a class="btn" href="ch30.html">Start Chapter 30</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 31</h2>
+      <div class="meta">479 words &middot; 12 questions</div>
+      <p class="desc">Tom and Becky drift away from the picnic group into the cave&rsquo;s depths &mdash; a stone Niagara, a bewitching spring, and a frightening flight from bats.</p>
+      <a class="btn" href="ch31.html">Start Chapter 31</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 32</h2>
+      <div class="meta">439 words &middot; 12 questions</div>
+      <p class="desc">The village mourns the lost children &mdash; then bells ring in the night: Tom and Becky are found, and Tom tells how he followed his kite-line to daylight and the Mississippi.</p>
+      <a class="btn" href="ch32.html">Start Chapter 32</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 33</h2>
+      <div class="meta">467 words &middot; 12 questions</div>
+      <p class="desc">News spreads and a dozen skiff-loads of men hurry to McDougal&rsquo;s cave &mdash; Injun Joe is found dead by the door, starved after a futile struggle, and Tom feels pity mixed with relief.</p>
+      <a class="btn" href="ch33.html">Start Chapter 33</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 34</h2>
+      <div class="meta">372 words &middot; 12 questions</div>
+      <p class="desc">Huck wants to slope away from the widow&rsquo;s party by a rope &mdash; then Sid arrives with news that Mr. Jones&rsquo;s grand secret about Huck is already known to everyone, and Tom cuffs him for spoiling it.</p>
+      <a class="btn" href="ch34.html">Start Chapter 34</a>
+    </div>
+    <div class="card chapter-card">
+      <h2>Chapter 35</h2>
+      <div class="meta">410 words &middot; 12 questions</div>
+      <p class="desc">Tom and Huck&rsquo;s windfall makes a mighty stir &mdash; the whole village treats the boys as remarkable, and Judge Thatcher praises Tom&rsquo;s &ldquo;magnanimous lie&rdquo; for Becky.</p>
+      <a class="btn" href="ch35.html">Start Chapter 35</a>
+    </div>
+  </div>
+
+  <p class="total">35 chapters &middot; 420 questions in total &middot; Passages quoted verbatim from Project Gutenberg eBook #74</p>
+</div>
+</body>
+</html>

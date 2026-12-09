@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 14 · Mark Twain · 465 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 14 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 14</h2>
+      <p>Now, far away in the woods a bird called; another answered; presently the hammering of a woodpecker was heard. Gradually the cool dim gray of the morning whitened, and as gradually sounds multiplied and life manifested itself. The marvel of Nature shaking off sleep and going to work unfolded itself to the musing boy. A little green worm came crawling over a dewy leaf, lifting two-thirds of his body into the air from time to time and "sniffing around," then proceeding again—for he was measuring, Tom said; and when the worm approached him, of its own accord, he sat as still as a stone, with his hopes rising and falling, by turns, as the creature still came toward him or seemed inclined to go elsewhere; and when at last it considered a painful moment with its curved body in the air and then came decisively down upon Tom's leg and began a journey over him, his whole heart was glad—for that meant that he was going to have a new suit of clothes—without the shadow of a doubt a gaudy piratical uniform. Now a procession of ants appeared, from nowhere in particular, and went about their labors; one struggled manfully by with a dead spider five times as big as itself in its arms, and lugged it straight up a tree-trunk. A brown spotted lady-bug climbed the dizzy height of a grass blade, and Tom bent down close to it and said, "Lady-bug, lady-bug, fly away home, your house is on fire, your children's alone," and she took wing and went off to see about it—which did not surprise the boy, for he knew of old that this insect was credulous about conflagrations, and he had practised upon its simplicity more than once. A tumblebug came next, heaving sturdily at its ball, and Tom touched the creature, to see it shut its legs against its body and pretend to be dead. The birds were fairly rioting by this time. A catbird, the Northern mocker, lit in a tree over Tom's head, and trilled out her imitations of her neighbors in a rapture of enjoyment; then a shrill jay swept down, a flash of blue flame, and stopped on a twig almost within the boy's reach, cocked his head to one side and eyed the strangers with a consuming curiosity; a gray squirrel and a big fellow of the "fox" kind came skurrying along, sitting up at intervals to inspect and chatter at the boys, for the wild things had probably never seen a human being before and scarcely knew whether to be afraid or not. All Nature was wide awake and stirring, now; long lances of sunlight pierced down through the dense foliage far and near, and a few butterflies came fluttering upon the scene.</p>
+      <p class="src">Source: Chapter 14, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 465 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  {
+    "n": 1,
+    "skill": 0,
+    "stem": "Which statement best captures the main idea of the passage?",
+    "options": [
+      "The boys spend the morning swimming and searching the island for buried treasure.",
+      "Tom watches with wonder as the island's wildlife awakens on a bright morning, turning small natural events into pirate fantasies.",
+      "Tom and his friends decide to leave the island because they are homesick and afraid.",
+      "The boys argue about whether the lady-bug and the worm are telling the truth about the fire."
+    ],
+    "answer": 1,
+    "explanation": "The passage is a continuous morning observation of nature waking up, ending with Tom's delight in the worm as a sign of a new piratical uniform. There is no swimming, treasure search, decision to leave, or argument."
+  },
+  {
+    "n": 2,
+    "skill": 0,
+    "stem": "The passage is mainly about",
+    "options": [
+      "how Tom tricks the animals on the island into obeying him.",
+      "the dangers the boys face from wild animals on Jackson Island.",
+      "Tom's quiet, imaginative attention to nature as morning comes to the island camp.",
+      "the boys' plan to return home after their first night as pirates."
+    ],
+    "answer": 2,
+    "explanation": "Tom watches, listens, and interprets what he sees — the worm, the ants, the lady-bug, the birds, and the squirrels — rather than controlling animals, facing danger, or planning to return home."
+  },
+  {
+    "n": 3,
+    "skill": 1,
+    "stem": "According to the passage, what does Tom believe will happen when the green worm crawls onto his leg?",
+    "options": [
+      "He is going to have a new suit of clothes — without the shadow of a doubt a gaudy piratical uniform.",
+      "The worm will lead him to buried treasure on the island.",
+      "It will rain later in the day.",
+      "The other pirates will wake up at once."
+    ],
+    "answer": 0,
+    "explanation": "The passage states that his whole heart was glad when the worm came down upon his leg, for that meant he was going to have a new suit of clothes."
+  },
+  {
+    "n": 4,
+    "skill": 1,
+    "stem": "Which detail is stated in the passage about the ant?",
+    "options": [
+      "It carries a dead spider five times as big as itself straight up a tree-trunk.",
+      "It bites Tom's leg and makes him jump up.",
+      "It follows the lady-bug up the grass blade.",
+      "It steals a piece of the boys' breakfast."
+    ],
+    "answer": 0,
+    "explanation": "The passage says one ant struggled manfully by with a dead spider five times as big as itself in its arms, and lugged it straight up a tree-trunk."
+  },
+  {
+    "n": 5,
+    "skill": 2,
+    "stem": "Tom sits \"as still as a stone\" while the worm approaches because",
+    "options": [
+      "he is afraid the worm will bite him.",
+      "he hopes the worm will crawl onto him, which he takes as a lucky sign.",
+      "he is trying not to wake the other pirates.",
+      "he is pretending to be dead like the tumblebug."
+    ],
+    "answer": 1,
+    "explanation": "His hopes rise and fall as the worm comes toward him or seems inclined to go elsewhere, and he is glad when it reaches him, showing he wants the sign to be fulfilled."
+  },
+  {
+    "n": 6,
+    "skill": 2,
+    "stem": "What can most reasonably be inferred about the wild animals on the island?",
+    "options": [
+      "They are curious and unafraid because they have probably never seen a human being before.",
+      "They are dangerous and are about to attack the boys.",
+      "They have been trained by the boys to perform tricks.",
+      "They are fleeing the island because of the sunlight."
+    ],
+    "answer": 0,
+    "explanation": "The squirrels sit up to inspect and chatter at the boys, and the passage says the wild things had probably never seen a human being before and scarcely knew whether to be afraid or not."
+  },
+  {
+    "n": 7,
+    "skill": 3,
+    "stem": "As used in the passage, the word \"manifested\" in \"sounds multiplied and life manifested itself\" most nearly means",
+    "options": [
+      "hid itself",
+      "ended suddenly",
+      "became apparent; showed itself",
+      "moved away quickly."
+    ],
+    "answer": 2,
+    "explanation": "In the morning the sounds multiply and life becomes visible and audible as nature wakes, so \"manifested\" means it showed itself."
+  },
+  {
+    "n": 8,
+    "skill": 3,
+    "stem": "As used in the passage, the word \"credulous\" in \"this insect was credulous about conflagrations\" most nearly means",
+    "options": [
+      "too ready to believe something",
+      "afraid of fire",
+      "skilled at flying away",
+      "unable to hear."
+    ],
+    "answer": 0,
+    "explanation": "The lady-bug flies off at once when Tom falsely tells it its house is on fire, and Tom says he had practised upon its simplicity before, so it readily believes what it is told."
+  },
+  {
+    "n": 9,
+    "skill": 4,
+    "stem": "Twain's main purpose in this passage is to",
+    "options": [
+      "warn readers that island wildlife is dangerous.",
+      "create a vivid, wonder-filled picture of nature awakening and of Tom's imaginative delight in it.",
+      "explain how pirates should hunt for food on an island.",
+      "argue that boys should not run away from home."
+    ],
+    "answer": 1,
+    "explanation": "The passage gives a detailed, lyrical description of the morning, the creatures, and Tom's glad, imaginative response, with no warning, instructions, or argument against running away."
+  },
+  {
+    "n": 10,
+    "skill": 4,
+    "stem": "The tone of the passage is best described as",
+    "options": [
+      "playful and admiring, with a sense of wonder at nature.",
+      "grim and frightening, emphasizing danger and dread.",
+      "stern and moralizing, condemning Tom's behaviour.",
+      "dull and detached, reporting facts without feeling."
+    ],
+    "answer": 0,
+    "explanation": "Words such as \"marvel,\" \"rapture,\" \"glad,\" and \"rioting\" convey light-hearted wonder, not grimness, stern moralizing, or detachment."
+  },
+  {
+    "n": 11,
+    "skill": 5,
+    "stem": "What is the function of the opening sentences about the bird calling, the woodpecker hammering, and the morning whitening?",
+    "options": [
+      "To show that the boys are already awake and swimming.",
+      "To introduce a conflict between Tom and Joe Harper.",
+      "To establish the morning setting and show nature gradually waking, which frames Tom's observations.",
+      "To explain why the boys decided to become pirates."
+    ],
+    "answer": 2,
+    "explanation": "The opening moves from the cool dim gray of morning to whitening light and multiplying sounds, setting the time and place and the pattern of awakening that the rest of the passage follows."
+  },
+  {
+    "n": 12,
+    "skill": 5,
+    "stem": "The final sentences — \"All Nature was wide awake and stirring, now; long lances of sunlight pierced down through the dense foliage far and near, and a few butterflies came fluttering upon the scene\" — function mainly to",
+    "options": [
+      "introduce a new problem the boys must solve.",
+      "prove that Tom has decided to go home.",
+      "describe a storm approaching the island.",
+      "bring the descriptive sequence to a climax, showing morning fully arrived."
+    ],
+    "answer": 3,
+    "explanation": "\"All Nature was wide awake\" sums up the gradual awakening described throughout the passage, and the sunlight and butterflies mark its completion, not a new problem, a decision to go home, or a storm."
+  }
+];
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>

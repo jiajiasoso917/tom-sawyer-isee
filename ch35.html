@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 35 · Mark Twain · 410 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 35 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 35</h2>
+      <p>The reader may rest satisfied that Tom’s and Huck’s windfall made a mighty stir in the poor little village of St. Petersburg. So vast a sum, all in actual cash, seemed next to incredible. It was talked about, gloated over, glorified, until the reason of many of the citizens tottered under the strain of the unhealthy excitement. Every “haunted” house in St. Petersburg and the neighboring villages was dissected, plank by plank, and its foundations dug up and ransacked for hidden treasure—and not by boys, but men—pretty grave, unromantic men, too, some of them. Wherever Tom and Huck appeared they were courted, admired, stared at. The boys were not able to remember that their remarks had possessed weight before; but now their sayings were treasured and repeated; everything they did seemed somehow to be regarded as remarkable; they had evidently lost the power of doing and saying commonplace things; moreover, their past history was raked up and discovered to bear marks of conspicuous originality. The village paper published biographical sketches of the boys.</p>
+      <p>The Widow Douglas put Huck’s money out at six per cent., and Judge Thatcher did the same with Tom’s at Aunt Polly’s request. Each lad had an income, now, that was simply prodigious—a dollar for every weekday in the year and half of the Sundays. It was just what the minister got—no, it was what he was promised—he generally couldn’t collect it. A dollar and a quarter a week would board, lodge, and school a boy in those old simple days—and clothe him and wash him, too, for that matter.</p>
+      <p>Judge Thatcher had conceived a great opinion of Tom. He said that no commonplace boy would ever have got his daughter out of the cave. When Becky told her father, in strict confidence, how Tom had taken her whipping at school, the Judge was visibly moved; and when she pleaded grace for the mighty lie which Tom had told in order to shift that whipping from her shoulders to his own, the Judge said with a fine outburst that it was a noble, a generous, a magnanimous lie—a lie that was worthy to hold up its head and march down through history breast to breast with George Washington’s lauded Truth about the hatchet! Becky thought her father had never looked so tall and so superb as when he walked the floor and stamped his foot and said that. She went straight off and told Tom about it.</p>
+      <p class="src">Source: Chapter 35, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 410 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  {
+    "answer": 1,
+    "explanation": "The passage moves from the village's excitement and admiration for the newly rich boys to Judge Thatcher's new respect for Tom, so B covers the whole passage, while the other options cover only one detail.",
+    "n": 1,
+    "options": [
+      "The village paper publishes biographical sketches of Tom and Huck after they find treasure.",
+      "Tom and Huck's sudden wealth transforms how the whole village sees and treats them, and it also changes how Judge Thatcher judges Tom.",
+      "The Widow Douglas and Judge Thatcher invest the boys' money at six per cent. so that each boy has a large income.",
+      "Becky tells her father that Tom took her whipping at school and told a lie to protect her."
+    ],
+    "skill": 0,
+    "stem": "Which statement best states the main idea of the passage as a whole?"
+  },
+  {
+    "answer": 3,
+    "explanation": "Fame after the windfall and Tom's new standing with adults run through all three paragraphs, whereas A, B and C each name only one part of the passage.",
+    "n": 2,
+    "options": [
+      "How Tom rescued Becky from the cave and how the Judge praised him for it.",
+      "How much it cost to board, lodge and school a boy in St. Petersburg in those days.",
+      "How the minister was promised a dollar a day but generally could not collect it.",
+      "How the boys' windfall makes them famous in St. Petersburg and earns Tom new respect from adults."
+    ],
+    "skill": 0,
+    "stem": "Which statement best captures what the passage is mainly about?"
+  },
+  {
+    "answer": 0,
+    "explanation": "The passage says the citizens' excitement led grave, unromantic men to search haunted houses for hidden treasure, while B and D contradict the passage and C describes what the Widow and the Judge did, not the citizens.",
+    "n": 3,
+    "options": [
+      "They dissected every \"haunted\" house in St. Petersburg and the neighboring villages, plank by plank, and dug up its foundations to ransack it for hidden treasure.",
+      "They asked the village paper to stop publishing biographical sketches of the boys.",
+      "They put the boys' money out at six per cent. with the Widow Douglas and Judge Thatcher.",
+      "They refused to listen to anything Tom and Huck said because their remarks had no weight."
+    ],
+    "skill": 1,
+    "stem": "According to the passage, what did many citizens do after Tom and Huck's windfall became known?"
+  },
+  {
+    "answer": 2,
+    "explanation": "The passage states each lad's income was \"a dollar for every weekday in the year and half of the Sundays,\" while A is the cost of boarding and schooling a boy, not the income.",
+    "n": 4,
+    "options": [
+      "A dollar and a quarter a week, which would board, lodge and school a boy.",
+      "Six per cent. of the minister's promised pay.",
+      "A dollar for every weekday in the year and half of the Sundays.",
+      "A dollar for every day in the year, including all Sundays."
+    ],
+    "skill": 1,
+    "stem": "According to the passage, what income did each lad now have?"
+  },
+  {
+    "answer": 1,
+    "explanation": "The passage says their sayings were treasured and repeated and everything they did seemed remarkable, which shows wealth changed how the village judged them, not that they were ignored or suspected of theft.",
+    "n": 5,
+    "options": [
+      "The villagers thought the boys had become less interesting because they were now rich.",
+      "The villagers now treated the boys' ordinary words and actions as remarkable, because wealth had made the boys seem important.",
+      "The villagers believed the boys had stolen the money from the haunted houses.",
+      "The villagers ignored the boys until the village paper published their biographical sketches."
+    ],
+    "skill": 2,
+    "stem": "What can most reasonably be inferred about the village's view of Tom and Huck after the windfall?"
+  },
+  {
+    "answer": 3,
+    "explanation": "The Judge calls the lie noble, generous and magnanimous and compares it with Washington's lauded Truth, showing admiration for Tom's willingness to take Becky's punishment, not a wish to punish him.",
+    "n": 6,
+    "options": [
+      "He thinks Tom should be punished for lying, even though the lie protected Becky.",
+      "He believes George Washington never told the truth about the hatchet.",
+      "He thinks Becky should not have told him, in strict confidence, about the whipping.",
+      "He now admires Tom's character, because he sees Tom's lie as a noble act of self-sacrifice for Becky."
+    ],
+    "skill": 2,
+    "stem": "What can most reasonably be inferred about Judge Thatcher from his praise of Tom's \"magnanimous lie\"?"
+  },
+  {
+    "answer": 0,
+    "explanation": "\"Prodigious\" describes an income of a dollar for every weekday and half of the Sundays, which the passage presents as far more than a boy needed, so it means enormously large, not small, ordinary or temporary.",
+    "n": 7,
+    "options": [
+      "Enormously large; remarkably great in amount.",
+      "Very small; barely enough to live on.",
+      "Ordinary and unremarkable for a boy of that time.",
+      "Temporary; likely to disappear within a few weeks."
+    ],
+    "skill": 3,
+    "stem": "As used in the passage, what does the word \"prodigious\" most nearly mean in \"Each lad had an income, now, that was simply prodigious\"?"
+  },
+  {
+    "answer": 2,
+    "explanation": "The Judge groups \"magnanimous\" with \"noble\" and \"generous\" to praise Tom's lie for Becky, so it means noble and generous in spirit, not cruel, shy or sly.",
+    "n": 8,
+    "options": [
+      "Cruel and spiteful, meant to hurt someone.",
+      "Shy and fearful, told to avoid punishment.",
+      "Noble and generous, showing a great and unselfish spirit.",
+      "Secretive and sly, told to hide the truth from adults."
+    ],
+    "skill": 3,
+    "stem": "As used in the passage, what does the word \"magnanimous\" most nearly mean in \"it was a noble, a generous, a magnanimous lie\"?"
+  },
+  {
+    "answer": 1,
+    "explanation": "The comparison makes the boys' prodigious income vivid by setting it beside an adult minister's pay, which was only promised and often uncollected, so it emphasizes the size of the boys' income.",
+    "n": 9,
+    "options": [
+      "To show that the minister was richer than Tom and Huck.",
+      "To show how large the boys' income was, by comparing it with a grown man's promised pay that he often did not even receive.",
+      "To argue that ministers in St. Petersburg were paid too much.",
+      "To prove that the boys' money was put out at six per cent."
+    ],
+    "skill": 4,
+    "stem": "Why does Twain most likely include the comparison with the minister, who was promised the same income but \"generally couldn't collect it\"?"
+  },
+  {
+    "answer": 3,
+    "explanation": "Twain smiles at the citizens' unhealthy excitement, the treasure-hunting in haunted houses and the Judge's grand praise, while still admiring Tom, so the tone is amused and admiring rather than solemn, angry or detached.",
+    "n": 10,
+    "options": [
+      "Solemn and mournful, as the narrator grieves for the boys' lost innocence.",
+      "Angry and critical, as the narrator condemns the villagers for their greed.",
+      "Detached and scientific, as the narrator reports the boys' income like a bank statement.",
+      "Amused and admiring, with gentle irony about the villagers' excitement and the boys' sudden fame."
+    ],
+    "skill": 4,
+    "stem": "Which statement best describes the tone of the passage?"
+  },
+  {
+    "answer": 0,
+    "explanation": "The opening paragraph sets up the passage's subject — the excitement, treasure-hunting and new fame that follow the windfall — while B is not stated, C comes later, and D describes the ending, not the opening.",
+    "n": 11,
+    "options": [
+      "It establishes the village-wide stir caused by the windfall, showing how the boys become famous and how even grave men search haunted houses for treasure.",
+      "It explains exactly how much money Tom and Huck found and where they found it.",
+      "It describes Judge Thatcher's opinion of Tom after the cave rescue.",
+      "It ends the story by showing Becky telling Tom about her father's praise."
+    ],
+    "skill": 5,
+    "stem": "What is the function of the opening paragraph of the passage?"
+  },
+  {
+    "answer": 2,
+    "explanation": "The final paragraph moves from the village's reaction to a private judgment of Tom's character, and Becky's hurrying to tell Tom gives the passage a warm closing, rather than returning to treasure-hunting or introducing new trouble.",
+    "n": 12,
+    "options": [
+      "It returns to the haunted houses and shows the villagers still searching for treasure.",
+      "It explains how the Widow Douglas and Judge Thatcher invested the boys' money.",
+      "It shifts from public fame and income to Tom's personal reputation, closing the passage with the Judge's admiration and Becky carrying that praise to Tom.",
+      "It introduces a new problem, because Tom is now in trouble for lying to the Judge."
+    ],
+    "skill": 5,
+    "stem": "What is the function of the final paragraph, in which Judge Thatcher praises Tom's lie and Becky goes straight off to tell Tom about it?"
+  }
+]
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>

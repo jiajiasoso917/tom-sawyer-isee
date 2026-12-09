@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 11 · Mark Twain · 440 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 11 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 11</h2>
+      <p>Close upon the hour of noon the whole village was suddenly electrified with the ghastly news. No need of the as yet un-dreamed-of telegraph; the tale flew from man to man, from group to group, from house to house, with little less than telegraphic speed. Of course the schoolmaster gave holiday for that afternoon; the town would have thought strangely of him if he had not.</p>
+      <p>A gory knife had been found close to the murdered man, and it had been recognized by somebody as belonging to Muff Potter—so the story ran. And it was said that a belated citizen had come upon Potter washing himself in the “branch” about one or two o’clock in the morning, and that Potter had at once sneaked off—suspicious circumstances, especially the washing which was not a habit with Potter. It was also said that the town had been ransacked for this “murderer” (the public are not slow in the matter of sifting evidence and arriving at a verdict), but that he could not be found. Horsemen had departed down all the roads in every direction, and the Sheriff “was confident” that he would be captured before night.</p>
+      <p>All the town was drifting toward the graveyard. Tom’s heartbreak vanished and he joined the procession, not because he would not a thousand times rather go anywhere else, but because an awful, unaccountable fascination drew him on. Arrived at the dreadful place, he wormed his small body through the crowd and saw the dismal spectacle. It seemed to him an age since he was there before. Somebody pinched his arm. He turned, and his eyes met Huckleberry’s. Then both looked elsewhere at once, and wondered if anybody had noticed anything in their mutual glance. But everybody was talking, and intent upon the grisly spectacle before them.</p>
+      <p>“Poor fellow!” “Poor young fellow!” “This ought to be a lesson to grave robbers!” “Muff Potter’ll hang for this if they catch him!” This was the drift of remark; and the minister said, “It was a judgment; His hand is here.”</p>
+      <p>Now Tom shivered from head to heel; for his eye fell upon the stolid face of Injun Joe. At this moment the crowd began to sway and struggle, and voices shouted, “It’s him! it’s him! he’s coming himself!”</p>
+      <p>“Who? Who?” from twenty voices.</p>
+      <p>“Muff Potter!”</p>
+      <p>“Hallo, he’s stopped!—Look out, he’s turning! Don’t let him get away!”</p>
+      <p>People in the branches of the trees over Tom’s head said he wasn’t trying to get away—he only looked doubtful and perplexed.</p>
+      <p>“Infernal impudence!” said a bystander; “wanted to come and take a quiet look at his work, I reckon—didn’t expect any company.”</p>
+      <p class="src">Source: Chapter 11, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 440 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  {
+    "n": 1,
+    "skill": 0,
+    "stem": "Which of the following best states the primary focus of the passage?",
+    "options": [
+      "The Sheriff's plan to capture Muff Potter before nightfall.",
+      "The schoolmaster's decision to give the town a holiday.",
+      "The rapid spread of the murder news and the town's rush to judgment against Muff Potter.",
+      "Tom and Huckleberry's plan to watch Injun Joe."
+    ],
+    "answer": 2,
+    "explanation": "The passage centers on how the murder news spreads, how suspicion falls on Potter, and how the town gathers at the graveyard; the other choices name only minor details, or events that do not occur in this extract."
+  },
+  {
+    "n": 2,
+    "skill": 0,
+    "stem": "Which statement best captures the main idea of the passage as a whole?",
+    "options": [
+      "A town's grief over a murder quickly turns into gossip, suspicion, and a public spectacle.",
+      "Muff Potter is proven guilty of murder by the evidence found at the graveyard.",
+      "Tom Sawyer overcomes his fear and confronts Injun Joe at the graveyard.",
+      "The minister's sermon convinces the town that the murder was a divine judgment."
+    ],
+    "answer": 0,
+    "explanation": "The extract traces the news, the rumors about Potter, and the crowd's behavior at the graveyard; Potter is never proven guilty here, Tom never confronts Joe, and the minister speaks only one sentence."
+  },
+  {
+    "n": 3,
+    "skill": 1,
+    "stem": "According to the passage, what evidence first linked Muff Potter to the murder?",
+    "options": [
+      "Potter was seen washing himself in the 'branch' about one or two o'clock in the morning.",
+      "A gory knife found near the murdered man was recognized as belonging to Potter.",
+      "Horsemen found Potter hiding on one of the roads out of town.",
+      "Injun Joe told the Sheriff that Potter had done it."
+    ],
+    "answer": 1,
+    "explanation": "The passage says a gory knife \"had been recognized by somebody as belonging to Muff Potter\"; the washing is reported separately, and the other choices are not stated."
+  },
+  {
+    "n": 4,
+    "skill": 1,
+    "stem": "According to the passage, how did the townspeople behave when they reached the graveyard?",
+    "options": [
+      "They stood in silence while the minister prayed over the body.",
+      "They talked among themselves, intent on the grisly spectacle before them.",
+      "They searched the woods and the river for the murderer.",
+      "They immediately arrested Injun Joe."
+    ],
+    "answer": 1,
+    "explanation": "The passage states that \"everybody was talking, and intent upon the grisly spectacle before them\"; no prayer, search, or arrest of Joe is described in the extract."
+  },
+  {
+    "n": 5,
+    "skill": 2,
+    "stem": "What can most reasonably be inferred about Tom's feelings as he joins the procession to the graveyard?",
+    "options": [
+      "He is eager to see the body and curious about the murder.",
+      "He is relieved that the town suspects someone else.",
+      "He is frightened and reluctant, drawn on despite himself by fascination.",
+      "He is angry at Huckleberry for pinching his arm."
+    ],
+    "answer": 2,
+    "explanation": "Tom joins \"not because he would not a thousand times rather go anywhere else, but because an awful, unaccountable fascination drew him on,\" showing fear and reluctance overcome by fascination."
+  },
+  {
+    "n": 6,
+    "skill": 2,
+    "stem": "Based on the passage, what can be inferred about Injun Joe's presence in the crowd?",
+    "options": [
+      "He is hiding in the branches of the trees above Tom.",
+      "He is present and calm while Tom fears being exposed.",
+      "He has already confessed to the Sheriff.",
+      "He is leading the search for Muff Potter."
+    ],
+    "answer": 1,
+    "explanation": "Tom shivers when his eye falls on Joe's \"stolid face,\" and Joe stands among the crowd while the boys worry their shared glance was noticed; nothing suggests he is hiding, confessing, or leading a search."
+  },
+  {
+    "n": 7,
+    "skill": 3,
+    "stem": "In the passage, the word \"electrified\" (paragraph 1) most nearly means —",
+    "options": [
+      "shocked with electricity",
+      "suddenly stirred into intense excitement",
+      "lit up with lamps",
+      "frightened into silence"
+    ],
+    "answer": 1,
+    "explanation": "The village is \"suddenly electrified with the ghastly news,\" meaning the news stirred everyone at once; the word is figurative, not literal electricity or lighting."
+  },
+  {
+    "n": 8,
+    "skill": 3,
+    "stem": "As used in the passage, the word \"stolid\" (paragraph 5) most nearly means —",
+    "options": [
+      "frightened and trembling",
+      "showing little emotion; impassive",
+      "angry and threatening",
+      "confused and bewildered"
+    ],
+    "answer": 1,
+    "explanation": "Injun Joe's \"stolid face\" is contrasted with Tom's shivering; \"stolid\" describes an unemotional, impassive expression."
+  },
+  {
+    "n": 9,
+    "skill": 4,
+    "stem": "What is the author's primary purpose in describing the tale flying \"from man to man, from group to group, from house to house\"?",
+    "options": [
+      "To show how quickly gossip and rumor spread through the village.",
+      "To explain how the telegraph worked in the 1840s.",
+      "To praise the villagers for their careful investigation.",
+      "To suggest the news was unimportant to most people."
+    ],
+    "answer": 0,
+    "explanation": "The repeated phrases emphasize the speed and reach of the rumor; Twain notes the telegraph was \"as yet un-dreamed-of,\" so the passage is about word of mouth, not technology or praise."
+  },
+  {
+    "n": 10,
+    "skill": 4,
+    "stem": "Which best describes the tone of the passage's account of the town's reaction to the murder?",
+    "options": [
+      "Admiring and solemn throughout.",
+      "Detached and purely factual, with no commentary.",
+      "Ironic and gently mocking, exposing the town's hasty judgment.",
+      "Joyful and celebratory."
+    ],
+    "answer": 2,
+    "explanation": "Twain undercuts the town's certainty — for example, \"(the public are not slow in the matter of sifting evidence and arriving at a verdict)\" — revealing the irony of a verdict reached on rumor, so the tone is ironic rather than admiring, neutral, or joyful."
+  },
+  {
+    "n": 11,
+    "skill": 5,
+    "stem": "What is the function of the first paragraph in the passage?",
+    "options": [
+      "It introduces the murder and shows how the news electrifies the whole village.",
+      "It identifies Muff Potter as the murderer.",
+      "It describes the graveyard scene in detail.",
+      "It explains why Tom and Huckleberry were at the graveyard the night before."
+    ],
+    "answer": 0,
+    "explanation": "The opening paragraph establishes the event (the murder news) and the village's immediate, sweeping reaction, setting up everything that follows; Potter is not named until paragraph 2, and the graveyard scene comes later."
+  },
+  {
+    "n": 12,
+    "skill": 5,
+    "stem": "What is the function of the brief dialogue paragraphs in the later part of the passage (\"Who? Who?\" / \"Muff Potter!\")?",
+    "options": [
+      "They summarize the minister's sermon.",
+      "They slow the narrative to describe the body in detail.",
+      "They quicken the pace and heighten the excitement as the crowd spots Potter.",
+      "They prove that Potter is innocent."
+    ],
+    "answer": 2,
+    "explanation": "The short, rapid exchanges break up the longer narrative paragraphs and convey the crowd's sudden excitement at Potter's approach; they neither summarize a sermon nor prove anything about guilt."
+  }
+];
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>

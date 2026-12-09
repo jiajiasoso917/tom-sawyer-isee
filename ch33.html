@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 33 · Mark Twain · 467 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 33 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 33</h2>
+      <p>Within a few minutes the news had spread, and a dozen skiff-loads of men were on their way to McDougal&#x27;s cave, and the ferryboat, well filled with passengers, soon followed. Tom Sawyer was in the skiff that bore Judge Thatcher.</p>
+      <p>When the cave door was unlocked, a sorrowful sight presented itself in the dim twilight of the place. Injun Joe lay stretched upon the ground, dead, with his face close to the crack of the door, as if his longing eyes had been fixed, to the latest moment, upon the light and the cheer of the free world outside. Tom was touched, for he knew by his own experience how this wretch had suffered. His pity was moved, but nevertheless he felt an abounding sense of relief and security, now, which revealed to him in a degree which he had not fully appreciated before how vast a weight of dread had been lying upon him since the day he lifted his voice against this bloody-minded outcast.</p>
+      <p>Injun Joe&#x27;s bowie-knife lay close by, its blade broken in two. The great foundation-beam of the door had been chipped and hacked through, with tedious labor; useless labor, too, it was, for the native rock formed a sill outside it, and upon that stubborn material the knife had wrought no effect; the only damage done was to the knife itself. But if there had been no stony obstruction there the labor would have been useless still, for if the beam had been wholly cut away Injun Joe could not have squeezed his body under the door, and he knew it. So he had only hacked that place in order to be doing something—in order to pass the weary time—in order to employ his tortured faculties. Ordinarily one could find half a dozen bits of candle stuck around in the crevices of this vestibule, left there by tourists; but there were none now. The prisoner had searched them out and eaten them. He had also contrived to catch a few bats, and these, also, he had eaten, leaving only their claws. The poor unfortunate had starved to death. In one place, near at hand, a stalagmite had been slowly growing up from the ground for ages, builded by the water-drip from a stalactite overhead. The captive had broken off the stalagmite, and upon the stump had placed a stone, wherein he had scooped a shallow hollow to catch the precious drop that fell once in every three minutes with the dreary regularity of a clock-tick—a dessertspoonful once in four and twenty hours. That drop was falling when the Pyramids were new; when Troy fell; when the foundations of Rome were laid; when Christ was crucified; when the Conqueror created the British empire; when Columbus sailed; when the massacre at Lexington was &quot;news.&quot;</p>
+      <p class="src">Source: Chapter 33, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 467 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  {
+    "answer": 1,
+    "explanation": "The passage centers on finding Injun Joe dead and on what his suffering and death mean to Tom, not on a rescue, the cave's geology alone, or tourists.",
+    "n": 1,
+    "options": [
+      "Tom and Judge Thatcher lead a rescue party that saves Injun Joe from McDougal's cave.",
+      "The discovery of Injun Joe's death in the cave reveals both his desperate suffering and Tom's mixed pity and relief.",
+      "The cave's stalagmites and water-drips show how nature slowly changes over thousands of years.",
+      "Tourists who visit McDougal's cave usually leave candles in the crevices of the vestibule."
+    ],
+    "skill": 0,
+    "stem": "Which statement best states the main idea of the passage as a whole?"
+  },
+  {
+    "answer": 3,
+    "explanation": "Most of the passage describes the signs of Joe's starvation and useless labor, then Tom's pity and relief, so D covers its main subject.",
+    "n": 2,
+    "options": [
+      "How the ferryboat and the skiffs carried passengers to McDougal's cave.",
+      "How a stalagmite grows from water dripping from a stalactite overhead.",
+      "Why Tom decided to speak out against Injun Joe at his trial.",
+      "Injun Joe's death by starvation after a futile struggle to escape, and Tom's response to it."
+    ],
+    "skill": 0,
+    "stem": "Which statement best captures what the passage is mainly about?"
+  },
+  {
+    "answer": 0,
+    "explanation": "The passage says Joe lay stretched upon the ground, dead, with his face close to the crack of the door, looking toward the light outside.",
+    "n": 3,
+    "options": [
+      "Stretched upon the ground, dead, with his face close to the crack of the door.",
+      "Sitting upright against the foundation-beam, holding his bowie-knife.",
+      "Sleeping beside a stalagmite, with a stone cup in his hand.",
+      "Standing at the entrance, calling for help from the men outside."
+    ],
+    "skill": 1,
+    "stem": "According to the passage, where was Injun Joe found when the cave door was unlocked?"
+  },
+  {
+    "answer": 2,
+    "explanation": "The passage states the blade was broken in two and that the knife wrought no effect on the rock; the only damage done was to the knife itself.",
+    "n": 4,
+    "options": [
+      "It cut through the native rock sill outside the door.",
+      "It was left behind by tourists in a crevice of the vestibule.",
+      "Its blade was broken in two, and its hacking damaged only the knife itself.",
+      "It was used to catch bats and to scoop a hollow in a stone."
+    ],
+    "skill": 1,
+    "stem": "According to the passage, what happened to Injun Joe's bowie-knife?"
+  },
+  {
+    "answer": 1,
+    "explanation": "The \"weight of dread\" since the day he spoke against Joe shows Tom had been afraid of Joe ever since testifying against him.",
+    "n": 5,
+    "options": [
+      "Tom had forgotten Injun Joe entirely until the men went to the cave.",
+      "Tom had lived in fear of Injun Joe ever since testifying against him.",
+      "Tom wished he had never gone to McDougal's cave with Judge Thatcher.",
+      "Tom had never believed that Injun Joe was dangerous."
+    ],
+    "skill": 2,
+    "stem": "What can most reasonably be inferred about Tom from the sentence about \"how vast a weight of dread had been lying upon him since the day he lifted his voice against this bloody-minded outcast\"?"
+  },
+  {
+    "answer": 3,
+    "explanation": "The passage says he hacked \"in order to be doing something—in order to pass the weary time—in order to employ his tortured faculties,\" although he knew escape was impossible.",
+    "n": 6,
+    "options": [
+      "He believed the native rock would soften if he kept hacking at it.",
+      "He expected the men outside to rescue him before he starved.",
+      "He was trying to signal to Tom and Judge Thatcher through the door.",
+      "He hacked mainly to occupy himself and endure the weary, tortured time, not because escape was possible."
+    ],
+    "skill": 2,
+    "stem": "What can most reasonably be inferred from the detail that Injun Joe hacked at the beam even though he knew he could not squeeze his body under the door?"
+  },
+  {
+    "answer": 0,
+    "explanation": "Tom is moved to pity for Joe's suffering, so \"wretch\" here means a miserable, pitiable person.",
+    "n": 7,
+    "options": [
+      "A miserable, pitiable person.",
+      "A cruel and powerful ruler.",
+      "A clever and cunning trickster.",
+      "A brave and honorable hero."
+    ],
+    "skill": 3,
+    "stem": "As used in the passage, what does the word \"wretch\" most nearly mean in the sentence \"for he knew by his own experience how this wretch had suffered\"?"
+  },
+  {
+    "answer": 2,
+    "explanation": "The hacking went on laboriously with no result, so \"tedious\" means long, tiresome and wearisome.",
+    "n": 8,
+    "options": [
+      "Swift and skillful.",
+      "Secret and silent.",
+      "Long, tiresome and wearisome.",
+      "Violent and destructive."
+    ],
+    "skill": 3,
+    "stem": "As used in the passage, what does the word \"tedious\" most nearly mean in the phrase \"with tedious labor\"?"
+  },
+  {
+    "answer": 1,
+    "explanation": "The list stretches the single drop across thousands of years, stressing the cave's timeless slowness against one man's short, desperate life.",
+    "n": 9,
+    "options": [
+      "To show that Tom knew a great deal about ancient and modern history.",
+      "To emphasize how ancient and unchanging the slow drip was, making Injun Joe's brief suffering seem small against deep time.",
+      "To prove that McDougal's cave already existed when the Pyramids were built.",
+      "To list the most important events that Injun Joe had read about in books."
+    ],
+    "skill": 4,
+    "stem": "Why does Twain most likely include the long list of historical moments — the Pyramids, Troy, Rome, Christ, the Conqueror, Columbus, and Lexington — in connection with the falling drop of water?"
+  },
+  {
+    "answer": 3,
+    "explanation": "The passage dwells sorrowfully on Joe's starvation yet also records Tom's relief and security, creating a somber, reflective tone.",
+    "n": 10,
+    "options": [
+      "Lighthearted and comic.",
+      "Angry and accusatory.",
+      "Detached and purely scientific.",
+      "Somber and reflective, mixing pity with relief."
+    ],
+    "skill": 4,
+    "stem": "Which statement best describes the tone of the passage?"
+  },
+  {
+    "answer": 0,
+    "explanation": "The opening paragraph sets up the discovery by showing the news spreading and the men, including Tom and Judge Thatcher, hurrying to the cave.",
+    "n": 11,
+    "options": [
+      "It establishes the discovery scene: the news spreads, men rush to McDougal's cave, and Tom arrives with Judge Thatcher.",
+      "It explains how a stalagmite grows from water dripping from a stalactite.",
+      "It summarizes Injun Joe's trial and Tom's testimony against him.",
+      "It describes the tourists who usually leave candles in the cave."
+    ],
+    "skill": 5,
+    "stem": "What is the function of the opening paragraph in the passage?"
+  },
+  {
+    "answer": 2,
+    "explanation": "The ending shifts from Joe's death to the drop's immense history, closing with a sense of deep time and futility.",
+    "n": 12,
+    "options": [
+      "To introduce a new character who will appear in the next chapter.",
+      "To explain how Injun Joe died of starvation in the cave.",
+      "To close the passage by widening the focus from Joe's death to deep time, underscoring the timelessness of the cave and the futility of his struggle.",
+      "To suggest that a rescue party was about to reach Injun Joe in time."
+    ],
+    "skill": 5,
+    "stem": "What is the function of the final sentences, in which the drop is said to have been falling since the Pyramids were new, Troy fell, Rome was founded, and Columbus sailed?"
+  }
+]
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 34 · Mark Twain · 372 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 34 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 34</h2>
+      <p>Huck said: &quot;Tom, we can slope, if we can find a rope. The window ain&#x27;t high from the ground.&quot;</p>
+      <p>&quot;Shucks! what do you want to slope for?&quot;</p>
+      <p>&quot;Well, I ain&#x27;t used to that kind of a crowd. I can&#x27;t stand it. I ain&#x27;t going down there, Tom.&quot;</p>
+      <p>&quot;Oh, bother! It ain&#x27;t anything. I don&#x27;t mind it a bit. I&#x27;ll take care of you.&quot;</p>
+      <p>Sid appeared.</p>
+      <p>&quot;Tom,&quot; said he, &quot;auntie has been waiting for you all the afternoon. Mary got your Sunday clothes ready, and everybody&#x27;s been fretting about you. Say—ain&#x27;t this grease and clay, on your clothes?&quot;</p>
+      <p>&quot;Now, Mr. Siddy, you jist &#x27;tend to your own business. What&#x27;s all this blowout about, anyway?&quot;</p>
+      <p>&quot;It&#x27;s one of the widow&#x27;s parties that she&#x27;s always having. This time it&#x27;s for the Welshman and his sons, on account of that scrape they helped her out of the other night. And say—I can tell you something, if you want to know.&quot;</p>
+      <p>&quot;Well, what?&quot;</p>
+      <p>&quot;Why, old Mr. Jones is going to try to spring something on the people here tonight, but I overheard him tell auntie today about it, as a secret, but I reckon it&#x27;s not much of a secret now. Everybody knows—the widow, too, for all she tries to let on she don&#x27;t. Mr. Jones was bound Huck should be here—couldn&#x27;t get along with his grand secret without Huck, you know!&quot;</p>
+      <p>&quot;Secret about what, Sid?&quot;</p>
+      <p>&quot;About Huck tracking the robbers to the widow&#x27;s. I reckon Mr. Jones was going to make a grand time over his surprise, but I bet you it will drop pretty flat.&quot;</p>
+      <p>Sid chuckled in a very contented and satisfied way.</p>
+      <p>&quot;Sid, was it you that told?&quot;</p>
+      <p>&quot;Oh, never mind who it was. Somebody told—that&#x27;s enough.&quot;</p>
+      <p>&quot;Sid, there&#x27;s only one person in this town mean enough to do that, and that&#x27;s you. If you had been in Huck&#x27;s place you&#x27;d &#x27;a&#x27; sneaked down the hill and never told anybody on the robbers. You can&#x27;t do any but mean things, and you can&#x27;t bear to see anybody praised for doing good ones. There—no thanks, as the widow says&quot;—and Tom cuffed Sid&#x27;s ears and helped him to the door with several kicks. &quot;Now go and tell auntie if you dare—and tomorrow you&#x27;ll catch it!&quot;</p>
+      <p class="src">Source: Chapter 34, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 372 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS =   [
+    {
+      "answer": 1,
+      "explanation": "The passage moves from Huck's reluctance to Sid's revelation about the surprise and ends with Tom's angry response to Sid, which together form its central arc.",
+      "n": 1,
+      "options": [
+        "Huck and Tom plan to escape from the widow's house by climbing down a rope from a window.",
+        "As Tom and Huck prepare for the widow's party, Sid reveals that Mr. Jones's planned surprise about Huck's heroism is already widely known, and Tom punishes Sid for spoiling it.",
+        "Sid tells Tom that Aunt Polly has been waiting all afternoon and that Mary has prepared Tom's Sunday clothes.",
+        "The Welshman and his sons are honoured at a party because they rescued the widow from robbers."
+      ],
+      "skill": 0,
+      "stem": "Which statement best states the main idea of the passage as a whole?"
+    },
+    {
+      "answer": 3,
+      "explanation": "These three developments — Huck's reluctance, Sid's news, and Tom's punishment of Sid — are the passage's main focus.",
+      "n": 2,
+      "options": [
+        "How the widow Douglas organises parties and tries to hide what she knows about Mr. Jones's secret.",
+        "How Tom changes into his Sunday clothes after getting grease and clay on the clothes he was wearing.",
+        "How Mr. Jones plans to surprise the guests by announcing that the Welshman helped the widow.",
+        "Huck's reluctance to attend the party, Sid's revelation that Mr. Jones's surprise is no longer a secret, and Tom's angry response to Sid."
+      ],
+      "skill": 0,
+      "stem": "Which statement best captures what the passage is mainly about?"
+    },
+    {
+      "answer": 0,
+      "explanation": "Sid says the party is for the Welshman and his sons, on account of that scrape they helped her out of the other night.",
+      "n": 3,
+      "options": [
+        "To honour the Welshman and his sons for helping her out of a scrape the other night.",
+        "To celebrate Tom and Huck for finding gold in the cave.",
+        "To announce that Mr. Jones is going to reveal Huck's secret to the whole town.",
+        "To welcome Sid home after he told Aunt Polly about Mr. Jones's plan."
+      ],
+      "skill": 1,
+      "stem": "According to the passage, why is the widow holding this party?"
+    },
+    {
+      "answer": 2,
+      "explanation": "Sid explains that the secret was about Huck tracking the robbers to the widow's, and that Mr. Jones wanted Huck there for his grand surprise.",
+      "n": 4,
+      "options": [
+        "That Sid had told Aunt Polly about the party and the Welshman's sons.",
+        "That Tom had grease and clay on his clothes and needed to change into his Sunday clothes.",
+        "That Huck had tracked the robbers to the widow's house, which Mr. Jones planned to reveal as a surprise that night.",
+        "That the widow already knew about the robbers and had invited Huck to thank him in person."
+      ],
+      "skill": 1,
+      "stem": "According to the passage, what was Mr. Jones's \"grand secret\"?"
+    },
+    {
+      "answer": 1,
+      "explanation": "Huck says he is not used to that kind of crowd and cannot stand it, showing social discomfort rather than fear of the robbers or dislike of the widow.",
+      "n": 5,
+      "options": [
+        "He is eager to meet the Welshman and his sons and be thanked at the party.",
+        "He feels uncomfortable and out of place at formal social gatherings, unlike the more confident Tom.",
+        "He is afraid that the robbers will return to the widow's house during the party.",
+        "He dislikes the widow and does not want to accept her hospitality."
+      ],
+      "skill": 2,
+      "stem": "What can most reasonably be inferred about Huck from his words, \"Well, I ain't used to that kind of a crowd. I can't stand it. I ain't going down there, Tom\"?"
+    },
+    {
+      "answer": 3,
+      "explanation": "Sid's contented, satisfied chuckle shows he enjoys knowing the surprise will fall flat, which fits Tom's later charge that Sid cannot bear to see anyone praised for doing good.",
+      "n": 6,
+      "options": [
+        "He is worried that Mr. Jones will be angry with him for telling the secret.",
+        "He admires Huck and hopes the guests will praise Huck that evening.",
+        "He regrets telling Tom about the secret and wishes he had kept quiet.",
+        "He takes pleasure in spoiling Mr. Jones's surprise and in the thought of it failing."
+      ],
+      "skill": 2,
+      "stem": "What can most reasonably be inferred about Sid from the detail that he \"chuckled in a very contented and satisfied way\" after saying Mr. Jones's surprise would \"drop pretty flat\"?"
+    },
+    {
+      "answer": 0,
+      "explanation": "Huck is suggesting that he and Tom leave secretly by the window instead of going down to the party, so \"slope\" means to slip away.",
+      "n": 7,
+      "options": [
+        "Slip away quietly and secretly.",
+        "Climb down a steep hill very slowly.",
+        "Lean against a wall to rest.",
+        "Slide down a rope for fun."
+      ],
+      "skill": 3,
+      "stem": "As used in the passage, what does the word \"slope\" most nearly mean in the sentence \"Tom, we can slope, if we can find a rope\"?"
+    },
+    {
+      "answer": 2,
+      "explanation": "Tom is asking about the widow's party, so in context \"blowout\" means a festive celebration.",
+      "n": 8,
+      "options": [
+        "A sudden explosion or burst of anger.",
+        "A long and serious argument between friends.",
+        "A festive party or celebration.",
+        "A loud noise that wakes everyone in the house."
+      ],
+      "skill": 3,
+      "stem": "As used in the passage, what does the word \"blowout\" most nearly mean in Tom's question \"What's all this blowout about, anyway?\""
+    },
+    {
+      "answer": 1,
+      "explanation": "Sid's explanation lets the reader know in advance that the surprise will drop flat, creating dramatic irony and anticipation before the party scene.",
+      "n": 9,
+      "options": [
+        "To prove that Huck was the only person in town who knew about the robbers.",
+        "To create dramatic irony: the reader knows the surprise will fail because everyone already knows the secret, which builds anticipation for the party.",
+        "To show that Sid is loyal to Huck and wants him to be praised at the party.",
+        "To describe the widow's house and explain how the Welshman and his sons rescued her."
+      ],
+      "skill": 4,
+      "stem": "Why does Twain most likely include Sid's long explanation about Mr. Jones's secret?"
+    },
+    {
+      "answer": 3,
+      "explanation": "The passage is comic and playful, from Tom's mock-formal \"Mr. Siddy\" to his cuffing Sid's ears and kicking him to the door.",
+      "n": 10,
+      "options": [
+        "Solemn and mournful, as the characters grieve over a tragic loss.",
+        "Suspenseful and frightening, as the characters fear that the robbers will return.",
+        "Formal and respectful, as the characters prepare for a serious ceremony.",
+        "Playful and lighthearted, with comic mischief in Tom's teasing of Sid and his rough punishment of him."
+      ],
+      "skill": 4,
+      "stem": "Which statement best describes the tone of the passage?"
+    },
+    {
+      "answer": 0,
+      "explanation": "The opening shows Huck wanting to escape the crowd while Tom reassures him, establishing their contrasting attitudes before Sid arrives with news of the party.",
+      "n": 11,
+      "options": [
+        "It establishes Huck's discomfort with formal company and Tom's protective confidence, setting up the contrast between the two boys before the party.",
+        "It resolves the story of the robbers by explaining how Huck tracked them to the widow's house.",
+        "It introduces the Welshman and his sons and explains why the widow is honouring them.",
+        "It explains why Sid overheard Mr. Jones and decided to tell Tom about the secret."
+      ],
+      "skill": 5,
+      "stem": "What is the function of the opening exchange between Huck and Tom about sloping away by a rope from the window?"
+    },
+    {
+      "answer": 2,
+      "explanation": "The physical, comic punishment closes the passage by acting out Tom's judgement of Sid, contrasting Sid's meanness with Huck's good deed.",
+      "n": 12,
+      "options": [
+        "They introduce a new mystery about who told Mr. Jones's secret to the widow.",
+        "They show that Tom has forgiven Sid and decided to invite him to the party.",
+        "They end the passage with comic punishment that reinforces Tom's loyalty to Huck and Sid's role as a mean-spirited tattletale.",
+        "They explain how Mr. Jones will reveal his surprise at the party later that night."
+      ],
+      "skill": 5,
+      "stem": "What is the function of the final sentences, in which Tom cuffs Sid's ears, kicks him to the door, and warns him that tomorrow he will catch it?"
+    }
+  ]
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>

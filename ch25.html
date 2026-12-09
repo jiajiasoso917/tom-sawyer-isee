@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 25 · Mark Twain · 432 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 25 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 25</h2>
+            <p>There comes a time in every rightly-constructed boy's life when he has a raging desire to go somewhere and dig for hidden treasure. This desire suddenly came upon Tom one day. He sallied out to find Joe Harper, but failed of success. Next he sought Ben Rogers; he had gone fishing. Presently he stumbled upon Huck Finn the Red-Handed. Huck would answer. Tom took him to a private place and opened the matter to him confidentially. Huck was willing. Huck was always willing to take a hand in any enterprise that offered entertainment and required no capital, for he had a troublesome superabundance of that sort of time which is not money.</p>
+      <p>"Where'll we dig?" said Huck. "Oh, most anywhere." "Why, is it hid all around?" "No, indeed it ain't. It's hid in mighty particular places, Huck—sometimes on islands, sometimes in rotten chests under the end of a limb of an old dead tree, just where the shadow falls at midnight; but mostly under the floor in ha'nted houses." "Who hides it?" "Why, robbers, of course—who'd you reckon? Sunday-school sup'rintendents?" "I don't know. If 'twas mine I wouldn't hide it; I'd spend it and have a good time." "So would I. But robbers don't do that way. They always hide it and leave it there."</p>
+      <p>"Don't they come after it any more?" "No, they think they will, but they generally forget the marks, or else they die. Anyway, it lays there a long time and gets rusty; and by and by somebody finds an old yellow paper that tells how to find the marks—a paper that's got to be ciphered over about a week because it's mostly signs and hy'roglyphics." "Hyro—which?" "Hy'roglyphics—pictures and things, you know, that don't seem to mean anything." "Have you got one of them papers, Tom?" "No." "Well then, how you going to find the marks?"</p>
+      <p>"I don't want any marks. They always bury it under a ha'nted house or on an island, or under a dead tree that's got one limb sticking out. Well, we've tried Jackson's Island a little, and we can try it again some time; and there's the old ha'nted house up the Still-House branch, and there's lots of dead-limb trees—dead loads of 'em." "Is it under all of them?" "How you talk! No!" "Then how you going to know which one to go for?" "Go for all of 'em!" "Why, Tom, it'll take all summer." "Well, what of that? Suppose you find a brass pot with a hundred dollars in it, all rusty and gray, or rotten chest full of di'monds. How's that?"</p>
+<p class="src">Source: Chapter 25, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 432 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  {
+    "n": 1,
+    "skill": 0,
+    "stem": "Which statement best states the main idea of the passage as a whole?",
+    "options": [
+      "Huck explains to Tom where robbers hide treasure and how to read their maps.",
+      "Tom, eager to dig for hidden treasure, recruits the willing Huck, and the two discuss where treasure is hidden and how they will search for it.",
+      "Tom and Huck decide to spend the summer fishing on Jackson's Island.",
+      "Robbers return regularly to recover the treasure they buried under haunted houses."
+    ],
+    "answer": 1,
+    "explanation": "The passage centers on Tom's sudden desire to dig for treasure, his recruiting of Huck, and their conversation about likely hiding places and their search plan."
+  },
+  {
+    "n": 2,
+    "skill": 0,
+    "stem": "Which statement best captures what the passage is mainly about?",
+    "options": [
+      "The passage is mainly a description of Jackson's Island and the Still-House branch.",
+      "The passage is mainly about how Sunday-school superintendents hide money.",
+      "The passage is mainly an explanation of why treasure maps are written in hieroglyphics.",
+      "The passage is mainly about two boys' enthusiastic plan to hunt for buried treasure, guided by their romantic ideas about robbers and hidden hoards."
+    ],
+    "answer": 3,
+    "explanation": "The boys' treasure hunt and their shared, romantic lore about robbers dominate the whole extract, not the geography, superintendents, or maps alone."
+  },
+  {
+    "n": 3,
+    "skill": 1,
+    "stem": "According to Tom, where is hidden treasure MOSTLY found?",
+    "options": [
+      "Under the floor in ha'nted houses.",
+      "On Jackson's Island only.",
+      "In rotten chests under dead trees at midnight.",
+      "In brass pots buried by Sunday-school superintendents."
+    ],
+    "answer": 0,
+    "explanation": "Tom says treasure is hidden in particular places, \"but mostly under the floor in ha'nted houses.\""
+  },
+  {
+    "n": 4,
+    "skill": 1,
+    "stem": "According to the passage, why do robbers generally not come back for the treasure they hid?",
+    "options": [
+      "They have already spent it and had a good time.",
+      "They are afraid of the ha'nted houses.",
+      "They generally forget the marks, or else they die.",
+      "They cannot cipher the old yellow paper."
+    ],
+    "answer": 2,
+    "explanation": "Tom explains, \"they think they will, but they generally forget the marks, or else they die.\""
+  },
+  {
+    "n": 5,
+    "skill": 2,
+    "stem": "What can most reasonably be inferred about Huck from the passage?",
+    "options": [
+      "He is wealthy and has very little free time.",
+      "He is eager for an adventure that costs nothing and fills his abundant free time.",
+      "He distrusts Tom and refuses to help him.",
+      "He has already found buried treasure himself."
+    ],
+    "answer": 1,
+    "explanation": "Huck is \"always willing\" to join an enterprise that offers entertainment and requires no capital, because he has a \"troublesome superabundance\" of time that is not money."
+  },
+  {
+    "n": 6,
+    "skill": 2,
+    "stem": "What can most reasonably be inferred about Tom's attitude toward searching every dead-limb tree?",
+    "options": [
+      "He thinks the search is impossible and gives up.",
+      "He expects to find treasure under the very first tree.",
+      "He is worried that the search will take too long to be worthwhile.",
+      "He is undeterred by the long, uncertain search because the possible reward excites him."
+    ],
+    "answer": 3,
+    "explanation": "Tom answers \"Go for all of 'em!\" and asks, \"Suppose you find a brass pot with a hundred dollars in it... or rotten chest full of di'monds. How's that?\""
+  },
+  {
+    "n": 7,
+    "skill": 3,
+    "stem": "As used in the passage, what does the word \"sallied\" mean in \"He sallied out to find Joe Harper\"?",
+    "options": [
+      "He went out briskly; he set out energetically.",
+      "He returned home slowly.",
+      "He hid quietly.",
+      "He waited patiently."
+    ],
+    "answer": 0,
+    "explanation": "In context, Tom \"sallied out\" to look for Joe Harper, meaning he set out briskly on his errand."
+  },
+  {
+    "n": 8,
+    "skill": 3,
+    "stem": "As used in the passage, what does \"superabundance\" mean in \"he had a troublesome superabundance of that sort of time which is not money\"?",
+    "options": [
+      "A complete lack of something.",
+      "A small, useful amount of something.",
+      "An excessive, more-than-needed supply of something.",
+      "A carefully saved amount of something."
+    ],
+    "answer": 2,
+    "explanation": "A \"superabundance\" is an excessive supply, so Huck has far more free time than he needs or can use."
+  },
+  {
+    "n": 9,
+    "skill": 4,
+    "stem": "What is Twain's main purpose in opening with \"There comes a time in every rightly-constructed boy's life when he has a raging desire to go somewhere and dig for hidden treasure\"?",
+    "options": [
+      "To warn readers that treasure hunting is dangerous and should be avoided.",
+      "To present Tom's treasure-hunting urge as a universal, natural part of boyhood and set up the comic adventure that follows.",
+      "To prove that all boys grow up to become robbers.",
+      "To describe the geography of Jackson's Island."
+    ],
+    "answer": 1,
+    "explanation": "The opening generalizes Tom's desire to all \"rightly-constructed\" boys, framing it as a natural boyhood impulse and introducing the treasure-hunting adventure."
+  },
+  {
+    "n": 10,
+    "skill": 4,
+    "stem": "Which statement best describes the tone of the passage?",
+    "options": [
+      "Solemn and mournful.",
+      "Angry and accusatory.",
+      "Frightening and suspenseful throughout.",
+      "Playful and humorous, treating the boys' romantic treasure lore with amused affection."
+    ],
+    "answer": 3,
+    "explanation": "Twain treats the boys' elaborate ideas about robbers, haunted houses, and hieroglyphics with playful humor rather than solemnity, anger, or sustained fright."
+  },
+  {
+    "n": 11,
+    "skill": 5,
+    "stem": "What is the function of the opening paragraph in the passage?",
+    "options": [
+      "It introduces Tom's sudden desire to dig for treasure and establishes Huck as his willing companion for the treasure hunt.",
+      "It reveals that Tom and Huck have already found the treasure.",
+      "It summarizes the history of the robbers who hid the treasure.",
+      "It describes the haunted house in detail."
+    ],
+    "answer": 0,
+    "explanation": "The opening paragraph presents Tom's sudden desire, his failed search for Joe Harper and Ben Rogers, and his finding of the willing Huck."
+  },
+  {
+    "n": 12,
+    "skill": 5,
+    "stem": "What is the function of the final exchange, in which Tom says \"Go for all of 'em!\" and imagines finding a brass pot with a hundred dollars or a rotten chest full of di'monds?",
+    "options": [
+      "It shows Tom abandoning the treasure-hunting plan.",
+      "It proves that treasure is buried under every dead-limb tree.",
+      "It ends the passage by emphasizing Tom's optimistic, undaunted enthusiasm and the tempting reward that justifies the long search.",
+      "It introduces a new character who will join the hunt."
+    ],
+    "answer": 2,
+    "explanation": "The ending stresses Tom's undaunted optimism and the imagined reward, which makes the all-summer search seem worthwhile."
+  }
+];
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>

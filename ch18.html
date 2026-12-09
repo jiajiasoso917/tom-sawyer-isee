@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 18 · Mark Twain · 494 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 18 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 18</h2>
+      <p>That was Tom’s great secret—the scheme to return home with his brother pirates and attend their own funerals. They had paddled over to the Missouri shore on a log, at dusk on Saturday, landing five or six miles below the village; they had slept in the woods at the edge of the town till nearly daylight, and had then crept through back lanes and alleys and finished their sleep in the gallery of the church among a chaos of invalided benches.</p>
+      <p>At breakfast, Monday morning, Aunt Polly and Mary were very loving to Tom, and very attentive to his wants. There was an unusual amount of talk. In the course of it Aunt Polly said: “Well, I don’t say it wasn’t a fine joke, Tom, to keep everybody suffering ’most a week so you boys had a good time, but it is a pity you could be so hard-hearted as to let me suffer so. If you could come over on a log to go to your funeral, you could have come over and give me a hint some way that you warn’t dead, but only run off.”</p>
+      <p>“Yes, you could have done that, Tom,” said Mary; “and I believe you would if you had thought of it.” “Would you, Tom?” said Aunt Polly, her face lighting wistfully. “Say, now, would you, if you’d thought of it?” “I—well, I don’t know. ’Twould ’a’ spoiled everything.” “Tom, I hoped you loved me that much,” said Aunt Polly, with a grieved tone that discomforted the boy. “It would have been something if you’d cared enough to think of it, even if you didn’t do it.” “Now, auntie, that ain’t any harm,” pleaded Mary; “it’s only Tom’s giddy way—he is always in such a rush that he never thinks of anything.”</p>
+      <p>“More’s the pity. Sid would have thought. And Sid would have come and done it, too. Tom, you’ll look back, some day, when it’s too late, and wish you’d cared a little more for me when it would have cost you so little.” “Now, auntie, you know I do care for you,” said Tom. “I’d know it better if you acted more like it.” “I wish now I’d thought,” said Tom, with a repentant tone; “but I dreamt about you, anyway. That’s something, ain’t it?” “It ain’t much—a cat does that much—but it’s better than nothing. What did you dream?”</p>
+      <p>“Why, Wednesday night I dreamt that you was sitting over there by the bed, and Sid was sitting by the woodbox, and Mary next to him.” “Well, so we did. So we always do. I’m glad your dreams could take even that much trouble about us.” “And I dreamt that Joe Harper’s mother was here.” “Why, she was here! Did you dream any more?” “Oh, lots. But it’s so dim, now.” “Well, try to recollect—can’t you?” “Somehow it seems to me that the wind—the wind blowed the—the—” “Try harder, Tom! The wind did blow something. Come!”</p>
+      <p class="src">Source: Chapter 18, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 494 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  {
+    "n": 1,
+    "skill": 0,
+    "stem": "Which best states the main idea of the passage as a whole?",
+    "options": [
+      "Tom and his brother pirates plan an elaborate escape and decide never to return home.",
+      "Aunt Polly punishes Tom for running away and forbids him to see his friends again.",
+      "Tom returns home after secretly attending his own funeral, and Aunt Polly confronts him about the pain his secret caused, leading Tom to claim he dreamt about her.",
+      "Mary defends Sid and explains why Sid is the family's favourite child."
+    ],
+    "answer": 2,
+    "explanation": "The passage centres on Tom's secret return for the funeral and the breakfast confrontation about the suffering he caused, ending with his dream claim."
+  },
+  {
+    "n": 2,
+    "skill": 0,
+    "stem": "Which statement best captures what the passage is mainly about?",
+    "options": [
+      "How Tom's secret return and Aunt Polly's reproach reveal the tension between Tom's love of adventure and the hurt he caused at home.",
+      "How the boys paddled across the river and slept in the woods before church.",
+      "How the church gallery was filled with invalided benches.",
+      "How Joe Harper's mother visited Aunt Polly's house on Wednesday night."
+    ],
+    "answer": 0,
+    "explanation": "The boys' journey is only the setup; the main focus is the clash between Tom's adventurous prank and the family's hurt feelings."
+  },
+  {
+    "n": 3,
+    "skill": 1,
+    "stem": "According to the passage, how did the boys return, and where did they sleep before the funeral?",
+    "options": [
+      "They walked home in daylight and slept in Aunt Polly's house.",
+      "They rode horses to the village and slept in the schoolhouse.",
+      "They swam across the river and slept on the church floor.",
+      "They paddled over to the Missouri shore on a log, at dusk on Saturday, landing five or six miles below the village; they slept in the woods at the edge of the town till nearly daylight, then crept through back lanes and alleys and finished their sleep in the gallery of the church among a chaos of invalided benches."
+    ],
+    "answer": 3,
+    "explanation": "The opening paragraph states the log, the dusk landing five or six miles below the village, the woods, and the church gallery exactly as in D."
+  },
+  {
+    "n": 4,
+    "skill": 1,
+    "stem": "What does Aunt Polly say Sid would have done?",
+    "options": [
+      "Sid would have stayed on the island and refused to come home.",
+      "Sid would have thought of it and come and done it too — that is, he would have given her a hint that Tom was not dead, but only run off.",
+      "Sid would have spoiled the funeral surprise on purpose.",
+      "Sid would have dreamt about Aunt Polly instead of Tom."
+    ],
+    "answer": 1,
+    "explanation": "Aunt Polly says, \"Sid would have thought. And Sid would have come and done it, too,\" referring to giving her a hint."
+  },
+  {
+    "n": 5,
+    "skill": 2,
+    "stem": "What can most reasonably be inferred from Tom saying \"'Twould 'a' spoiled everything\" when asked whether he would have warned Aunt Polly?",
+    "options": [
+      "Tom valued the dramatic surprise of the funeral prank more than sparing Aunt Polly worry.",
+      "Tom had forgotten where Aunt Polly lived.",
+      "Tom wanted Sid to take the blame for the prank.",
+      "Tom had planned to stay away from home for another week."
+    ],
+    "answer": 0,
+    "explanation": "Tom admits a warning would have ruined the effect, showing he put the prank's surprise ahead of Aunt Polly's feelings."
+  },
+  {
+    "n": 6,
+    "skill": 2,
+    "stem": "Based on Aunt Polly's face lighting \"wistfully\" and her \"grieved tone,\" what can most reasonably be inferred about her?",
+    "options": [
+      "She is angry and wants to punish Tom severely.",
+      "She is indifferent to whether Tom cares for her.",
+      "She is hurt but still hopes Tom cares for her and wants reassurance that he does.",
+      "She believes Tom is lying about his dream."
+    ],
+    "answer": 2,
+    "explanation": "Her wistful look and grieved tone show hurt mixed with hope; she asks Tom directly whether he would have warned her if he had thought of it."
+  },
+  {
+    "n": 7,
+    "skill": 3,
+    "stem": "As used in the passage, the word \"wistfully\" in \"her face lighting wistfully\" most nearly means:",
+    "options": [
+      "angrily, with a desire to punish.",
+      "with longing and yearning hope, as if wishing for something.",
+      "mockingly, with amusement at Tom.",
+      "sleepily, as if about to fall asleep."
+    ],
+    "answer": 1,
+    "explanation": "\"Wistfully\" describes Aunt Polly's longing, hopeful look as she asks whether Tom would have warned her."
+  },
+  {
+    "n": 8,
+    "skill": 3,
+    "stem": "As used in the passage, the word \"giddy\" in \"it's only Tom's giddy way\" most nearly means:",
+    "options": [
+      "dizzy from illness.",
+      "serious and thoughtful.",
+      "cruel and unkind.",
+      "thoughtlessly light-headed and heedless, always in such a rush that he never thinks of anything."
+    ],
+    "answer": 3,
+    "explanation": "Mary explains \"giddy\" by saying Tom is always in such a rush that he never thinks of anything."
+  },
+  {
+    "n": 9,
+    "skill": 4,
+    "stem": "What is Twain's main purpose in the breakfast exchange between Tom, Aunt Polly and Mary?",
+    "options": [
+      "To show through dialogue how Tom's prank hurt those who love him and how affection, guilt and excuses intertwine in a family.",
+      "To teach readers how to paddle a log across a river.",
+      "To condemn Aunt Polly for being too forgiving.",
+      "To prove that Tom never loved his family."
+    ],
+    "answer": 0,
+    "explanation": "The dialogue centres on hurt, guilt and affection, not on instruction, condemnation or proof of lovelessness."
+  },
+  {
+    "n": 10,
+    "skill": 4,
+    "stem": "The tone of the passage is best described as:",
+    "options": [
+      "Solemn and terrifying, with no humour.",
+      "Formal and academic, like a textbook.",
+      "Warm, humorous and gently reproachful, with affection beneath the teasing and guilt.",
+      "Bitter and sarcastic throughout, with no affection."
+    ],
+    "answer": 2,
+    "explanation": "The teasing, guilt and loving breakfast talk are warm and humorous, even while Aunt Polly reproaches Tom."
+  },
+  {
+    "n": 11,
+    "skill": 5,
+    "stem": "What is the function of the opening paragraph about Tom's secret scheme, the log, the woods and the church gallery?",
+    "options": [
+      "It summarises the whole novel.",
+      "It explains how Tom was able to appear at his own funeral and return secretly, setting up the breakfast confrontation.",
+      "It describes a church service in detail.",
+      "It proves that Tom never left home."
+    ],
+    "answer": 1,
+    "explanation": "The opening explains the secret return that makes the funeral appearance and the breakfast talk possible."
+  },
+  {
+    "n": 12,
+    "skill": 5,
+    "stem": "What is the function of the final sentences, in which Tom begins to describe his dream about the wind?",
+    "options": [
+      "It resolves the whole conflict and ends the story.",
+      "It proves that Tom's dream was completely true.",
+      "It shows that Mary has forgiven Tom.",
+      "It ends on suspense, shifting to Tom's dream account and prompting Aunt Polly to press him to continue."
+    ],
+    "answer": 3,
+    "explanation": "The passage stops just as Tom starts the wind part of his dream, leaving Aunt Polly urging him on."
+  }
+];
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>

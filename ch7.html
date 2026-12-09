@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 7 · Mark Twain · 463 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 7 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 7</h2>
+      <p>The harder Tom tried to fasten his mind on his book, the more his ideas wandered. So at last, with a sigh and a yawn, he gave it up. It seemed to him that the noon recess would never come. The air was utterly dead. There was not a breath stirring. It was the sleepiest of sleepy days. The drowsing murmur of the five and twenty studying scholars soothed the soul like the spell that is in the murmur of bees. Away off in the flaming sunshine, Cardiff Hill lifted its soft green sides through a shimmering veil of heat, tinted with the purple of distance; a few birds floated on lazy wing high in the air; no other living thing was visible but some cows, and they were asleep. Tom’s heart ached to be free, or else to have something of interest to do to pass the dreary time. His hand wandered into his pocket and his face lit up with a glow of gratitude that was prayer, though he did not know it. Then furtively the percussion-cap box came out. He released the tick and put him on the long flat desk. The creature probably glowed with a gratitude that amounted to prayer, too, at this moment, but it was premature: for when he started thankfully to travel off, Tom turned him aside with a pin and made him take a new direction.</p>
+      <p>Tom’s bosom friend sat next him, suffering just as Tom had been, and now he was deeply and gratefully interested in this entertainment in an instant. This bosom friend was Joe Harper. The two boys were sworn friends all the week, and embattled enemies on Saturdays. Joe took a pin out of his lapel and began to assist in exercising the prisoner. The sport grew in interest momently. Soon Tom said that they were interfering with each other, and neither getting the fullest benefit of the tick. So he put Joe’s slate on the desk and drew a line down the middle of it from top to bottom.</p>
+      <p>“Now,” said he, “as long as he is on your side you can stir him up and I’ll let him alone; but if you let him get away and get on my side, you’re to leave him alone as long as I can keep him from crossing over.”</p>
+      <p>“All right, go ahead; start him up.”</p>
+      <p>The tick escaped from Tom, presently, and crossed the equator. Joe harassed him awhile, and then he got away and crossed back again. This change of base occurred often. While one boy was worrying the tick with absorbing interest, the other would look on with interest as strong, the two heads bowed together over the slate, and the two souls dead to all things else.</p>
+      <p class="src">Source: Chapter 7, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 463 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  {
+    "n": 1,
+    "skill": 0,
+    "stem": "Which statement best expresses the central idea of the passage?",
+    "options": [
+      "The serene summer landscape outside the classroom inspires Tom to appreciate the value of patient study and reflection.",
+      "An oppressive afternoon at school drives Tom and Joe to channel their restlessness into an increasingly absorbing game with a tick.",
+      "Tom’s inability to concentrate on his schoolwork stems primarily from his competitive rivalry with Joe Harper.",
+      "Harsh classroom discipline compels the students to devise secretive games as an act of open defiance against authority."
+    ],
+    "answer": 1,
+    "explanation": "The passage traces Tom’s shift from restless boredom in a drowsy classroom to his discovery of the tick and the structured slate game he invents with Joe, which absorbs both boys completely. The other options misrepresent his motivation as appreciation of study, rivalry over possessions, or open defiance."
+  },
+  {
+    "n": 2,
+    "skill": 0,
+    "stem": "What primary shift occurs between the opening sentences of the passage and its closing sentence?",
+    "options": [
+      "Tom’s initial gratitude toward the insect turns into frustration when Joe begins to dominate the contest.",
+      "The quiet lethargy of the room spreads until both boys lose interest in the tick and drift off to sleep.",
+      "Tom’s vague longing for escape gives way to shared, intensely focused engagement in a self-made contest.",
+      "Tom regrets involving Joe in his secret pastime after realizing that his friend refuses to follow fair rules."
+    ],
+    "answer": 2,
+    "explanation": "At the beginning, Tom suffers from listless boredom and an ache to be free; by the end, he and Joe are bowed together in intense absorption over their improvised game. \"Dead to all things else\" describes total concentration, not literal sleep."
+  },
+  {
+    "n": 3,
+    "skill": 1,
+    "stem": "According to the passage, what effect does the sound of the twenty-five studying scholars have on the atmosphere of the classroom?",
+    "options": [
+      "It acts like a hypnotic lullaby, reinforcing the sluggish, dreamlike stillness of the afternoon.",
+      "It creates a restless commotion that prevents Tom from noticing the landscape beyond the window.",
+      "It irritates Tom so sharply that he reaches into his pocket to drown out his classmates’ voices.",
+      "It masks the sound of Tom and Joe’s whispers as they argue over who owns the tick."
+    ],
+    "answer": 0,
+    "explanation": "The narrator explicitly states that the \"drowsing murmur of the five and twenty studying scholars soothed the soul like the spell that is in the murmur of bees.\" That comparison emphasizes a calming, sleep-inducing drone rather than disturbance or concealment."
+  },
+  {
+    "n": 4,
+    "skill": 1,
+    "stem": "Why does Tom place Joe’s slate on the desk and draw a dividing line down its center?",
+    "options": [
+      "To record how many times the tick successfully escapes from Joe’s side of the desk.",
+      "To conceal the percussion-cap box from the twenty-five other scholars seated nearby.",
+      "To settle a Saturday disagreement between himself and Joe over ownership of the tick.",
+      "To establish clear boundaries so neither boy’s pin disrupts the other’s turn with the tick."
+    ],
+    "answer": 3,
+    "explanation": "Tom observes that he and Joe \"were interfering with each other, and neither getting the fullest benefit of the tick.\" The line therefore creates two territories and assigns a clear turn-taking rule to each boy."
+  },
+  {
+    "n": 5,
+    "skill": 2,
+    "stem": "What does the narrator imply by stating that the tick’s \"gratitude that amounted to prayer\" was \"premature\"?",
+    "options": [
+      "The tick had been confined in Tom’s pocket so long that it lacked the strength to crawl across the desk.",
+      "The insect mistook its release from the box for genuine freedom, unaware that Tom intended to toy with it.",
+      "Tom briefly considered setting the creature free outside before deciding to keep it in class.",
+      "The insect’s movement across the desk would soon attract unwanted attention from nearby students."
+    ],
+    "answer": 1,
+    "explanation": "When the tick immediately starts \"thankfully to travel off,\" it behaves as though it has been liberated from confinement. It does not realize that Tom has merely moved it from the box to a desk where it will be prodded with pins."
+  },
+  {
+    "n": 6,
+    "skill": 2,
+    "stem": "Based on the description of Tom and Joe’s relationship and conduct at the desk, what can be inferred about their friendship?",
+    "options": [
+      "Their weekday camaraderie is insincere, serving primarily to conceal deep mutual resentment.",
+      "Joe participates in the game reluctantly, agreeing only to avoid provoking Tom’s temper.",
+      "Even when officially allied during the school week, the two boys naturally gravitate toward structured competition.",
+      "Both boys prefer solitary pastimes and cooperate here only because they share a narrow desk."
+    ],
+    "answer": 2,
+    "explanation": "Although they are \"sworn friends all the week,\" Tom and Joe quickly transform their shared diversion into a contested, rule-based game. Their friendship therefore includes a friendly, competitive structure even during a cooperative activity."
+  },
+  {
+    "n": 7,
+    "skill": 3,
+    "stem": "In the first paragraph, the word \"furtively\" most nearly means",
+    "options": [
+      "stealthily",
+      "reluctantly",
+      "clumsily",
+      "defiantly"
+    ],
+    "answer": 0,
+    "explanation": "Because Tom removes the percussion-cap box in a quiet schoolroom where he is expected to be studying, \"furtively\" refers to acting secretly to avoid detection. \"Stealthily\" preserves that sense of secret, quiet movement."
+  },
+  {
+    "n": 8,
+    "skill": 3,
+    "stem": "In the final paragraph, the word \"worrying\" most nearly means",
+    "options": [
+      "feeling anxious about",
+      "carefully inspecting",
+      "gently guiding",
+      "repeatedly prodding"
+    ],
+    "answer": 3,
+    "explanation": "Paired with \"Joe harassed him awhile\" and \"stir him up,\" \"worrying\" carries its traditional sense of harassing or prodding an animal. It does not mean feeling anxious or merely observing the tick."
+  },
+  {
+    "n": 9,
+    "skill": 4,
+    "stem": "Why does the narrator describe both Tom’s and the tick’s reactions as \"a glow of gratitude that was prayer\"?",
+    "options": [
+      "To suggest that Tom’s restlessness results from neglecting his religious lessons.",
+      "To criticize the school’s curriculum for failing to teach students proper reverence.",
+      "To create comic irony by applying solemn, spiritual language to a trivial schoolboy prank.",
+      "To evoke sincere pity for the insect as a pious creature suffering an unjust ordeal."
+    ],
+    "answer": 2,
+    "explanation": "Equating a boy’s delight at finding a tick in his pocket—and the insect’s brief hope of escape—with prayer exaggerates the situation for comic effect. The passage treats both moments playfully rather than as sincere religious experience."
+  },
+  {
+    "n": 10,
+    "skill": 4,
+    "stem": "In the final paragraph, what is the primary effect of phrases such as \"crossed the equator\" and \"change of base\"?",
+    "options": [
+      "They reveal that Tom and Joe are secretly using the tick to review geography lessons.",
+      "They mock-heroically elevate a petty desk game to the scale of a grand campaign or expedition.",
+      "They signal that the narrator disapproves of the boys’ mistreatment of small creatures.",
+      "They emphasize how unusually large Joe’s slate appears from the boys’ vantage point."
+    ],
+    "answer": 1,
+    "explanation": "By borrowing grand geographic and military terminology (\"equator,\" \"change of base\") for a tick crossing a line on a slate, Twain humorously magnifies an insignificant activity. The boys’ game is presented as though it were a serious expedition."
+  },
+  {
+    "n": 11,
+    "skill": 5,
+    "stem": "What function does the description of Cardiff Hill, the floating birds, and the sleeping cows serve in the passage?",
+    "options": [
+      "It foreshadows that Tom will slip out of the schoolhouse to explore Cardiff Hill before noon.",
+      "It illustrates that nature outside is far more chaotic and noisy than the twenty-five scholars.",
+      "It explains why the air inside the classroom has grown dangerously suffocating.",
+      "It sharpens the contrast between the expansive, sunlit world outside and Tom’s confinement indoors."
+    ],
+    "answer": 3,
+    "explanation": "Directly after portraying the \"soft green sides\" and open sky of Cardiff Hill, the narrator notes that Tom’s heart ached to be free inside the schoolroom. The outdoor imagery therefore makes his indoor confinement feel more intense."
+  },
+  {
+    "n": 12,
+    "skill": 5,
+    "stem": "How do the second, third, and fourth paragraphs (\"Tom’s bosom friend...\" through \"...start him up.\") function in the development of the passage?",
+    "options": [
+      "They mark the transition from Tom’s solitary distraction to a cooperative, rule-governed pastime that absorbs both boys.",
+      "They interrupt the narrative to provide an unrelated anecdote about how the boys spend their Saturdays.",
+      "They build suspense by hinting that Joe plans to expose Tom’s secret box to the class.",
+      "They resolve the central tension of the opening paragraph by showing Tom returning his attention to his studies."
+    ],
+    "answer": 0,
+    "explanation": "These paragraphs broaden the scene from Tom alone to his partnership with Joe, establish the spatial division of the slate, and define the rules for alternating turns. Together, they turn an impulsive distraction into a structured shared activity."
+  }
+];
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>

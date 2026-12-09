@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 27 · Mark Twain · 430 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 27 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 27</h2>
+      <p>The adventure of the day mightily tormented Tom's dreams that night. Four times he had his hands on that rich treasure and four times it wasted to nothingness in his fingers as sleep forsook him and wakefulness brought back the hard reality of his misfortune. As he lay in the early morning recalling the incidents of his great adventure, he noticed that they seemed curiously subdued and far away—somewhat as if they had happened in another world, or in a time long gone by. Then it occurred to him that the great adventure itself must be a dream! There was one very strong argument in favor of this idea—namely, that the quantity of coin he had seen was too vast to be real. He had never seen as much as fifty dollars in one mass before, and he was like all boys of his age and station in life, in that he imagined that all references to "hundreds" and "thousands" were mere fanciful forms of speech, and that no such sums really existed in the world. He never had supposed for a moment that so large a sum as a hundred dollars was to be found in actual money in any one's possession. If his notions of hidden treasure had been analyzed, they would have been found to consist of a handful of real dimes and a bushel of vague, splendid, ungraspable dollars.</p>
+      <p>But the incidents of his adventure grew sensibly sharper and clearer under the attrition of thinking them over, and so he presently found himself leaning to the impression that the thing might not have been a dream, after all. This uncertainty must be swept away. He would snatch a hurried breakfast and go and find Huck. Huck was sitting on the gunwale of a flatboat, listlessly dangling his feet in the water and looking very melancholy. Tom concluded to let Huck lead up to the subject. If he did not do it, then the adventure would be proved to have been only a dream.</p>
+      <p>"Hello, Huck!"</p>
+      <p>"Hello, yourself."</p>
+      <p>Silence, for a minute.</p>
+      <p>"Tom, if we'd 'a' left the blame tools at the dead tree, we'd 'a' got the money. Oh, ain't it awful!"</p>
+      <p>"'Tain't a dream, then, 'tain't a dream! Somehow I most wish it was. Dog'd if I don't, Huck."</p>
+      <p>"What ain't a dream?"</p>
+      <p>"Oh, that thing yesterday. I been half thinking it was."</p>
+      <p>"Dream! If them stairs hadn't broke down you'd 'a' seen how much dream it was! I've had dreams enough all night—with that patch-eyed Spanish devil going for me all through 'em—rot him!"</p>
+      <p class="src">Source: Chapter 27, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 430 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  {
+    "n": 1,
+    "skill": 0,
+    "stem": "Which statement best states the main idea of the passage as a whole?",
+    "options": [
+      "Tom and Huck find a box of gold in the haunted house and carry it safely home.",
+      "Tom doubts whether his treasure adventure was only a dream, and Huck's words confirm that it really happened.",
+      "Tom counts fifty dollars and decides that he is rich enough to stop looking for treasure.",
+      "Huck sits alone on a flatboat and refuses to talk to Tom about anything."
+    ],
+    "answer": 1,
+    "explanation": "The passage centres on Tom's doubt about whether the adventure was a dream and on Huck confirming, from his own memory, that it was real."
+  },
+  {
+    "n": 2,
+    "skill": 0,
+    "stem": "Which statement best captures what the passage is mainly about?",
+    "options": [
+      "How the boys hid their tools at the dead tree and planned to dig there again.",
+      "The history of the patch-eyed Spanish devil and the stairs in the haunted house.",
+      "Tom's plan to eat a hurried breakfast before going to school.",
+      "Tom's uncertainty about dream and reality, and his decision to test it by talking to Huck."
+    ],
+    "answer": 3,
+    "explanation": "Tom's uncertainty drives the passage: he plans to find Huck, sets a test for himself, and Huck's reply settles the question."
+  },
+  {
+    "n": 3,
+    "skill": 1,
+    "stem": "According to the passage, what made Tom think that the great adventure itself must have been a dream?",
+    "options": [
+      "The quantity of coin he had seen was too vast to be real.",
+      "Huck told him that the treasure had never existed.",
+      "He could not remember where the dead tree was.",
+      "He had slept badly because the stairs had broken down."
+    ],
+    "answer": 0,
+    "explanation": "Tom says there was one very strong argument for the dream idea: the quantity of coin he had seen was too vast to be real."
+  },
+  {
+    "n": 4,
+    "skill": 1,
+    "stem": "According to the passage, what does Huck say would have happened if the boys had left their tools at the dead tree?",
+    "options": [
+      "They would have found the treasure the next day.",
+      "They would have dreamed about the patch-eyed Spanish devil.",
+      "They would have got the money.",
+      "They would have been able to climb the broken stairs."
+    ],
+    "answer": 2,
+    "explanation": "Huck says, \"if we'd 'a' left the blame tools at the dead tree, we'd 'a' got the money.\""
+  },
+  {
+    "n": 5,
+    "skill": 2,
+    "stem": "What can most reasonably be inferred about Tom from the way he plans to find out whether the adventure was a dream?",
+    "options": [
+      "He is already certain it was a dream and wants Huck to agree with him.",
+      "He does not fully trust his own memory, so he needs evidence from Huck before he will believe it was real.",
+      "He has forgotten the adventure completely and hopes Huck will tell him the whole story.",
+      "He is trying to trick Huck into admitting that he stole the money."
+    ],
+    "answer": 1,
+    "explanation": "Tom decides to let Huck lead up to the subject, and says that if Huck does not do so, the adventure will be proved to have been only a dream."
+  },
+  {
+    "n": 6,
+    "skill": 2,
+    "stem": "What can most reasonably be inferred from Huck's mention of the broken stairs and his dreams of the patch-eyed Spanish devil?",
+    "options": [
+      "Huck dreamed only about stairs and has forgotten everything else.",
+      "Huck is trying to frighten Tom with a story he has just invented.",
+      "Huck believes the adventure was a dream because he slept badly.",
+      "Huck also lived through the adventure and remembers frightening details of it, which shows that it was real."
+    ],
+    "answer": 3,
+    "explanation": "Huck recalls the broken stairs and dreams of the Spanish devil going for him all night, details only someone who had been there would know."
+  },
+  {
+    "n": 7,
+    "skill": 3,
+    "stem": "As used in the passage, what does the word \"tormented\" mean in \"The adventure of the day mightily tormented Tom's dreams that night\"?",
+    "options": [
+      "Troubled or haunted his dreams again and again.",
+      "Delighted and entertained his dreams.",
+      "Erased his dreams completely.",
+      "Calmed his dreams and helped him sleep."
+    ],
+    "answer": 0,
+    "explanation": "Tom's dreams keep returning to the treasure, four times, and each time it wastes to nothingness, so the adventure torments, or troubles, his sleep."
+  },
+  {
+    "n": 8,
+    "skill": 3,
+    "stem": "As used in the passage, what does the word \"ungraspable\" mean in \"a bushel of vague, splendid, ungraspable dollars\"?",
+    "options": [
+      "Easy to count and easy to carry.",
+      "Made of solid gold and easy to hold.",
+      "Too vague and splendid to be fully grasped or understood.",
+      "Stolen from someone else and hidden away."
+    ],
+    "answer": 2,
+    "explanation": "Tom's idea of the money is a vague, splendid bushel of dollars, not real coins he can grasp, because he has never seen such large sums in real money."
+  },
+  {
+    "n": 9,
+    "skill": 4,
+    "stem": "Why does Twain include Tom's reasoning that references to \"hundreds\" and \"thousands\" were mere fanciful forms of speech?",
+    "options": [
+      "To teach the reader how to count large sums of money accurately.",
+      "To show that Tom's limited experience with money makes such a large sum seem unreal to a boy of his age and station.",
+      "To prove that Tom is greedy and cares only about becoming rich.",
+      "To explain why the boys decided to stop looking for treasure."
+    ],
+    "answer": 1,
+    "explanation": "Tom had never seen as much as fifty dollars in one mass, so \"hundreds\" and \"thousands\" seemed to him like fanciful forms of speech rather than real sums."
+  },
+  {
+    "n": 10,
+    "skill": 4,
+    "stem": "Which statement best describes the tone of the passage?",
+    "options": [
+      "Solemn and formal, as if reporting a serious historical event.",
+      "Angry and bitter, condemning the boys for their foolishness.",
+      "Cold and distant, with no interest in the boys' feelings.",
+      "Playful and lighthearted, with an affectionate view of a boy's imagination and his confusion between dream and reality."
+    ],
+    "answer": 3,
+    "explanation": "Twain treats Tom's dream, his handful of real dimes and bushel of ungraspable dollars, and the boys' talk with gentle humour rather than solemnity or anger."
+  },
+  {
+    "n": 11,
+    "skill": 5,
+    "stem": "What is the function of the opening paragraph in the passage?",
+    "options": [
+      "It introduces Tom's dream-tormented night and his doubt about whether the great adventure was a dream.",
+      "It describes the haunted house and the treasure in detail.",
+      "It explains how Tom and Huck plan to find Injun Joe.",
+      "It shows that Tom has already forgotten the adventure completely."
+    ],
+    "answer": 0,
+    "explanation": "The opening paragraph shows Tom dreaming of the treasure four times, waking to disappointment, and concluding that the adventure itself must have been a dream."
+  },
+  {
+    "n": 12,
+    "skill": 5,
+    "stem": "What is the function of the final dialogue in the passage?",
+    "options": [
+      "It proves that Tom and Huck have found the treasure and are now rich.",
+      "It introduces a new character, the patch-eyed Spanish devil, for the first time.",
+      "It resolves Tom's doubt: Huck's independent memory of the stairs and the Spanish devil confirms that the adventure was real.",
+      "It shows that Huck refuses to talk to Tom about the adventure at all."
+    ],
+    "answer": 2,
+    "explanation": "Huck brings up the tools, the money and the broken stairs without being prompted, giving Tom the independent confirmation he was waiting for."
+  }
+];
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>

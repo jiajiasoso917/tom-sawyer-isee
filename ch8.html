@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+
+  .backlink { font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-bottom:12px; }
+  .backlink a { color:var(--accent); text-decoration:none; font-weight:bold; }
+  .backlink a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backlink"><a href="index.html">&larr; Back to all chapters</a></div>
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter 8 · Mark Twain · 430 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter 8 extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter 8</h2>
+      <p>But the elastic heart of youth cannot be compressed into one constrained shape long at a time. Tom presently began to drift insensibly back into the concerns of this life again. What if he turned his back, now, and disappeared mysteriously? What if he went away—ever so far away, into unknown countries beyond the seas—and never came back any more! How would she feel then! The idea of being a clown recurred to him now, only to fill him with disgust. For frivolity and jokes and spotted tights were an offense, when they intruded themselves upon a spirit that was exalted into the vague august realm of the romantic. No, he would be a soldier, and return after long years, all war-worn and illustrious. No—better still, he would join the Indians, and hunt buffaloes and go on the warpath in the mountain ranges and the trackless great plains of the Far West, and away in the future come back a great chief, bristling with feathers, hideous with paint, and prance into Sunday-school, some drowsy summer morning, with a blood-curdling war-whoop, and sear the eyeballs of all his companions with unappeasable envy. But no, there was something gaudier even than this. He would be a pirate! That was it! <em>now</em> his future lay plain before him, and glowing with unimaginable splendor. How his name would fill the world, and make people shudder! How gloriously he would go plowing the dancing seas, in his long, low, black-hulled racer, the Spirit of the Storm, with his grisly flag flying at the fore! And at the zenith of his fame, how he would suddenly appear at the old village and stalk into church, brown and weather-beaten, in his black velvet doublet and trunks, his great jack-boots, his crimson sash, his belt bristling with horse-pistols, his crime-rusted cutlass at his side, his slouch hat with waving plumes, his black flag unfurled, with the skull and crossbones on it, and hear with swelling ecstasy the whisperings, “It’s Tom Sawyer the Pirate!—the Black Avenger of the Spanish Main!”</p>
+      <p>Yes, it was settled; his career was determined. He would run away from home and enter upon it. He would start the very next morning. Therefore he must now begin to get ready. He would collect his resources together. He went to a rotten log near at hand and began to dig under one end of it with his Barlow knife. He soon struck wood that sounded hollow. He put his hand there and uttered this incantation impressively:</p>
+      <p>“What hasn’t come here, come! What’s here, stay here!”</p>
+      <p class="src">Source: Chapter 8, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 430 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  {
+    "n": 1,
+    "skill": 0,
+    "stem": "Which of the following best summarizes the central development in this passage?",
+    "options": [
+      "Tom overcomes a passing mood of self-pity by imagining an increasingly dramatic future that ends with him choosing piracy and preparing to run away.",
+      "Tom carefully evaluates several realistic professions before deciding that life at sea offers the greatest financial security.",
+      "Tom attempts to forget an unnamed girl by burying his childhood treasures in the woods and swearing never to return.",
+      "Tom abandons his plan to travel abroad because he realizes that his superstitious beliefs prevent him from leaving home."
+    ],
+    "answer": 0,
+    "explanation": "The passage traces Tom’s swift shift from gloomy brooding to a series of escalating heroic fantasies (clown, soldier, Indian chief, pirate) that culminate in his decision to run away and become a pirate."
+  },
+  {
+    "n": 2,
+    "skill": 0,
+    "stem": "Which statement best expresses the underlying idea uniting Tom’s daydreams in the first paragraph?",
+    "options": [
+      "Tom’s desire for adventure stems primarily from his boredom with rural life and his curiosity about foreign lands.",
+      "Tom’s ambition is driven less by what each role actually entails than by the awe, regret, and envy he imagines it will inspire in others.",
+      "Tom believes that becoming famous is the only reliable way to overcome his fear of the supernatural.",
+      "Tom feels torn between his loyalty to his Sunday-school companions and his wish to prove himself to them."
+    ],
+    "answer": 1,
+    "explanation": "Across every scenario—disappearing mysteriously, returning as a chief, or stalking into church as a pirate—Tom imagines others feeling regret, awe, or envy."
+  },
+  {
+    "n": 3,
+    "skill": 1,
+    "stem": "According to the passage, why does Tom immediately dismiss the idea of becoming a clown?",
+    "options": [
+      "He worries that life in a circus would keep him too far away from the village to make an impressive return.",
+      "He considers a clown’s silliness incompatible with his elevated, romantic state of mind.",
+      "He believes his companions would ridicule him rather than envy his costume.",
+      "He decides that a clown’s life is not as physically demanding as that of a soldier."
+    ],
+    "answer": 1,
+    "explanation": "The narrator explicitly states that “frivolity and jokes and spotted tights were an offense, when they intruded themselves upon a spirit that was exalted into the vague august realm of the romantic.”"
+  },
+  {
+    "n": 4,
+    "skill": 1,
+    "stem": "Once Tom settles on his future career, what immediate step does he take to prepare for leaving?",
+    "options": [
+      "He carves a pirate emblem into a fallen log to mark his hiding place.",
+      "He gathers his gear from home so he can set out before sunrise.",
+      "He digs beneath a decaying log with his knife and recites an incantation as he reaches inside.",
+      "He searches the woods for hollow timber suitable for building a small boat."
+    ],
+    "answer": 2,
+    "explanation": "Preparing to “collect his resources together,” Tom digs under one end of a nearby rotten log with his Barlow knife and recites an incantation when he finds hollow wood."
+  },
+  {
+    "n": 5,
+    "skill": 2,
+    "stem": "Based on the passage, what can most reasonably be inferred about Tom’s “disgust” with being a clown?",
+    "options": [
+      "Tom prefers roles that command solemn awe or fear rather than laughter, because he wants his wounded pride to be avenged through others’ regret and admiration.",
+      "Tom has recently had a frightening experience at a traveling show that soured him on circus performance.",
+      "Tom values the quiet solitude of the Far West and the open sea because he dislikes being watched by crowds.",
+      "Tom rejects being a clown because he assumes it requires years of training, whereas pirating requires none."
+    ],
+    "answer": 0,
+    "explanation": "Stung by hurt feelings (“How would she feel then!”), Tom craves dignity and dramatic power—roles that inspire awe or fear, not laughter."
+  },
+  {
+    "n": 6,
+    "skill": 2,
+    "stem": "What does Tom’s behavior in paragraphs 2 and 3 most strongly suggest about his readiness to become a pirate?",
+    "options": [
+      "He possesses practical survival skills that make his plan to run away at dawn likely to succeed.",
+      "Despite his grandiose pirate ambitions, his actual preparations remain rooted in boyish play and superstition.",
+      "He secretly hopes someone will discover him by the log and persuade him not to leave home.",
+      "He already regrets choosing piracy over becoming a soldier and delays his departure as a result."
+    ],
+    "answer": 1,
+    "explanation": "Immediately after envisioning himself as the terrifying “Black Avenger of the Spanish Main,” Tom turns to digging under a rotten log and reciting a treasure-hunting incantation—childish, superstitious play rather than practical preparation."
+  },
+  {
+    "n": 7,
+    "skill": 3,
+    "stem": "As used in the sentence “when they intruded themselves upon a spirit that was exalted into the vague august realm of the romantic,” the word “august” most nearly means",
+    "options": [
+      "scorching and oppressive.",
+      "gloomy and foreboding.",
+      "stately and dignified.",
+      "chaotic and unpredictable."
+    ],
+    "answer": 2,
+    "explanation": "Paired with “exalted” and contrasted against “frivolity and jokes,” “august” means grand, noble, or venerable."
+  },
+  {
+    "n": 8,
+    "skill": 3,
+    "stem": "In the phrase “And at the zenith of his fame, how he would suddenly appear at the old village,” the word “zenith” most nearly means",
+    "options": [
+      "earliest beginning.",
+      "highest peak.",
+      "sudden decline.",
+      "quiet conclusion."
+    ],
+    "answer": 1,
+    "explanation": "“Zenith” refers to the culminating point or summit—here, the very height of Tom’s imagined notoriety."
+  },
+  {
+    "n": 9,
+    "skill": 4,
+    "stem": "The author’s tone toward Tom’s daydreams in the first paragraph is best described as",
+    "options": [
+      "harshly critical of Tom’s selfishness and disrespect toward religious gatherings.",
+      "gently ironic, using lofty language to highlight the comic grandeur of a boy’s wounded vanity.",
+      "deeply sympathetic, treating Tom’s grief as a tragic turning point in his childhood.",
+      "detached and clinical, analyzing adolescent imagination without emotional color."
+    ],
+    "answer": 1,
+    "explanation": "By pairing grand diction (“unimaginable splendor,” “zenith of his fame”) with absurdly theatrical details (feathers, paint, war-whoops), Twain gently mocks Tom’s self-important fantasy without condemning him."
+  },
+  {
+    "n": 10,
+    "skill": 4,
+    "stem": "Why does the author include the lengthy catalog of Tom’s imagined pirate attire (“black velvet doublet and trunks, his great jack-boots, his crimson sash...”) near the end of the first paragraph?",
+    "options": [
+      "To demonstrate Tom’s accurate historical knowledge of seventeenth-century naval uniforms.",
+      "To emphasize how heavily Tom’s fantasy relies on theatrical costume and public spectacle.",
+      "To suggest that Tom intends to steal expensive clothing before leaving the village.",
+      "To foreshadow the physical hardships and rough weather Tom will actually face at sea."
+    ],
+    "answer": 1,
+    "explanation": "The breathless accumulation of storybook props—plumes, cutlass, horse-pistols, and unfurled skull-and-crossbones flag inside a village church—underscores that Tom cares far more about dramatic display and public astonishment than about actual piracy."
+  },
+  {
+    "n": 11,
+    "skill": 5,
+    "stem": "What is the primary structural function of the opening sentence (“But the elastic heart of youth cannot be compressed into one constrained shape long at a time”)?",
+    "options": [
+      "It introduces a general observation about youthful resilience to signal Tom’s shift from gloom toward imaginative daydreaming.",
+      "It presents a moral lesson criticizing young people for forgetting their responsibilities too quickly.",
+      "It summarizes the plot of the entire novel by explaining why Tom repeatedly gets into trouble.",
+      "It contrasts Tom’s restless temperament with the calmer behavior of his Sunday-school companions."
+    ],
+    "answer": 0,
+    "explanation": "Beginning with “But,” the sentence serves as a transitional pivot from Tom’s prior melancholy to his rapid return to imaginative scheming."
+  },
+  {
+    "n": 12,
+    "skill": 5,
+    "stem": "How do the final two short paragraphs (¶ 2 and ¶ 3) function in relation to the long opening paragraph (¶ 1)?",
+    "options": [
+      "They explain the historical origin of the pirate superstitions Tom admired earlier.",
+      "They pivot from Tom’s sweeping internal fantasies to concrete, immediate physical action.",
+      "They introduce a new conflict by showing that Tom’s resources have been stolen from the log.",
+      "They resolve Tom’s quarrel with the unnamed girl by showing him making peace with his surroundings."
+    ],
+    "answer": 1,
+    "explanation": "After the expansive, exclamatory sentences of Tom’s daydream, the crisp, matter-of-fact statements (“Yes, it was settled”; “He would start the very next morning”) shift the narrative from internal fantasy to concrete action."
+  }
+];
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>
